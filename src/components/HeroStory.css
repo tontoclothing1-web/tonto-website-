@@ -129,32 +129,86 @@
 }
 
 @media (max-width: 899px), (max-height: 599px) {
-  .hero-story__feature {
-    padding: 2.25rem max(1.25rem, env(safe-area-inset-right)) 2.75rem max(1.25rem, env(safe-area-inset-left));
-    gap: 1.15rem;
+  body:has(.hero-story[data-story-motion]) {
+    overflow-x: clip;
+  }
+
+  .hero-story[data-story-motion] {
+    min-height: calc(100vh - var(--story-header) + 72vh);
+    min-height: calc(100svh - var(--story-header) + 72svh);
+  }
+
+  .hero-story[data-story-motion] .hero-story__stage {
+    position: sticky;
+    top: var(--story-header);
+    height: calc(100vh - var(--story-header));
+    height: calc(100svh - var(--story-header));
+    overflow: hidden;
+    overflow: clip;
+    background: radial-gradient(ellipse at 50% 32%, #42614a, var(--tonto-forest) 70%);
+  }
+
+  .hero-story[data-story-motion] .hero-story__campaign {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    opacity: calc(1 - var(--photo-fade, 0));
+    transform: translate3d(0, calc(-5% * var(--frame-progress, 0)), 0)
+      scale(calc(1 - .14 * var(--frame-progress, 0)));
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .hero-story[data-story-motion] .hero-story__campaign > section {
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .hero-story[data-story-motion] .hero-story__campaign > section > :last-child {
+    opacity: calc(1 - var(--copy-fade, 0));
+  }
+
+  .hero-story[data-story-motion] .hero-story__feature {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem max(1.25rem, env(safe-area-inset-right)) 1.5rem max(1.25rem, env(safe-area-inset-left));
+    gap: .85rem;
     text-align: center;
-    background: radial-gradient(ellipse at 50% 24%, #3c5542, var(--tonto-forest) 72%);
+    background: transparent;
+    pointer-events: none;
     isolation: isolate;
   }
 
   .hero-story__lift {
-    width: min(62vw, 240px);
-    margin-top: 1.5rem;
+    width: min(52vw, 200px);
+    margin-top: .5rem;
     will-change: transform, opacity;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
   }
 
   .hero-story__garment {
-    aspect-ratio: 1 / 1.04;
+    aspect-ratio: 4 / 4.4;
+    border-radius: 2px;
+    overflow: hidden;
     -webkit-transform: translateZ(0);
     transform: translateZ(0);
   }
 
+  .hero-story__garment img {
+    object-fit: cover;
+  }
+
   .hero-story__cord {
     left: 50%;
-    height: 2.5rem;
-    bottom: 94%;
+    height: min(14svh, 4rem);
+    bottom: 96%;
     opacity: .6;
     transform-origin: bottom;
     -webkit-backface-visibility: hidden;
@@ -165,56 +219,64 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: min(100%, 22rem);
+    width: min(100%, 21rem);
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
   }
 
   .hero-story__swatch {
-    width: 5.5rem;
-    height: 3.25rem;
-    margin-bottom: .75rem;
+    width: 4.5rem;
+    height: 2.75rem;
+    margin-bottom: .55rem;
     -webkit-transform: rotate(3deg) translateZ(0);
     transform: rotate(3deg) translateZ(0);
   }
 
+  .hero-story__label {
+    margin-bottom: .35rem;
+    font-size: .7rem;
+  }
+
   .hero-story__details h2 {
-    font-size: clamp(1.9rem, 8vw, 2.65rem);
+    font-size: clamp(1.65rem, 7.2vw, 2.35rem);
   }
 
   .hero-story__description {
-    margin-top: .65rem;
-    font-size: .9375rem;
+    margin-top: .45rem;
+    font-size: .875rem;
+    line-height: 1.38;
     max-width: 30ch;
   }
 
   .hero-story__product-link {
     width: 100%;
-    max-width: 20rem;
+    max-width: 18rem;
     min-height: 44px;
     justify-content: center;
-    margin-top: 1.15rem;
+    margin-top: .9rem;
+    pointer-events: auto;
   }
 
   .hero-story[data-story-motion] .hero-story__lift {
-    opacity: calc(.25 + .75 * var(--lift-progress, 1));
-    transform: translate3d(0, calc(1.75rem * (1 - var(--lift-progress, 1))), 0)
-      scale(calc(.92 + .08 * var(--lift-progress, 1)));
+    opacity: var(--lift-progress, 0);
+    transform: translate3d(0, calc((1 - var(--lift-progress, 0)) * 65%), 0)
+      rotate(calc(-5deg * (1 - var(--lift-progress, 0))))
+      scale(calc(.84 + .16 * var(--lift-progress, 0)));
   }
 
   .hero-story[data-story-motion] .hero-story__cord {
-    transform: scale3d(1, var(--lift-progress, 1), 1);
-    opacity: calc(.6 * var(--lift-progress, 1));
+    transform: scale3d(1, var(--lift-progress, 0), 1);
+    opacity: calc(.65 * var(--lift-progress, 0));
   }
 
   .hero-story[data-story-motion] .hero-story__details {
-    opacity: calc(.2 + .8 * var(--detail-progress, 1));
-    transform: translate3d(0, calc(1rem * (1 - var(--detail-progress, 1))), 0);
+    opacity: var(--detail-progress, 0);
+    transform: translate3d(0, calc(1rem * (1 - var(--detail-progress, 0))), 0);
   }
 
-  .hero-story[data-story-motion] .hero-story__feature {
-    overflow: hidden;
-    overflow: clip;
+  .hero-story[data-story-motion]:not([data-story-product-visible]) .hero-story__details,
+  .hero-story[data-story-motion]:not([data-story-campaign-visible]) .hero-story__campaign > section > :last-child {
+    visibility: hidden;
   }
 }
 

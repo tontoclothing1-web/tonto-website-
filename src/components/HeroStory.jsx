@@ -37,7 +37,8 @@ export default function HeroStory({ heroMedia, storyMedia, onShopNow, featuredPr
       if (!scroll || document.body.style.position === 'fixed') return;
 
       const viewportH = document.documentElement.clientHeight || window.innerHeight;
-      const progress = desktop.matches
+      const isSticky = getComputedStyle(stage).position === 'sticky';
+      const progress = isSticky
         ? Math.min(1, Math.max(0, (window.scrollY - trackTop + headerHeight) / travel))
         : progressBetween(viewportH - feature.getBoundingClientRect().top, 0, viewportH * 0.5);
 
