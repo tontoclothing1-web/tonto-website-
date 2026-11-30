@@ -147,7 +147,6 @@ export default function Footer({ onNavigate, onOpenAccount, onNavigateAdmin }) {
 
         <div className="tonto-footer__base">
           <p>© {new Date().getFullYear()} TONTO Clothing. All rights reserved.</p>
-          {onNavigateAdmin && <button type="button" onClick={onNavigateAdmin}>Admin Desk</button>}
         </div>
       </div>
     </footer>

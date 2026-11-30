@@ -145,7 +145,6 @@ export default function Header({
           <button type="button" onClick={() => runAction(onOpenRegion)}>
             Region · {selectedRegion?.display || 'India'} ({selectedRegion?.currency || 'INR'})
           </button>
-          {onNavigateAdmin && <button type="button" onClick={() => runAction(onNavigateAdmin)}>Admin Desk</button>}
         </div>
         <button type="button" className="tonto-header__mobile-offer" onClick={() => runAction(() => onOpenOffer?.('offer'))}>
           Claim 15% off first order
