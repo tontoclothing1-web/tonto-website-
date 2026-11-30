@@ -51,9 +51,9 @@ export const DEFAULT_CMS_CONTENT = {
     featuredProductIds: [
       'tonto-studios-waffle-black',
       'tonto-waffle-white-blue',
-      'chain-print-denim',
+      'distressed-chain-print-denim',
       'extra-wide-denim',
-      'black-denim-shirt'
+      'charcoal-wrangler-denim-shirt'
     ],
     card1Image: '/assets/branding/tonto-tags.jpg',
     card1Tag: 'ARCHIVE TAGGING',

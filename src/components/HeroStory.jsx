@@ -114,8 +114,8 @@ export default function HeroStory({ heroMedia, storyMedia, onShopNow, featuredPr
   const productImages = Array.isArray(featuredProduct.images) ? featuredProduct.images.filter(Boolean) : [];
   const flatLay = storyMedia?.flatLayImage || productImages[0] || featuredProduct.image || defaultFlatLay;
   const detailPhoto = storyMedia?.detailImage || productImages[1] || productImages[0] || featuredProduct.image || defaultDetailPhoto;
-  const storyLabel = storyMedia?.label || featuredProduct.brand || 'TONTO MADE';
-  const storyTitle = storyMedia?.title || featuredProduct.name || 'Waffle Longsleeve';
+  const storyLabel = storyMedia?.label || featuredProduct.verifiedBrand || featuredProduct.brand || 'TONTO MADE';
+  const storyTitle = storyMedia?.title || featuredProduct.title || featuredProduct.name || 'Waffle Longsleeve';
   const storyDescription = storyMedia?.description || featuredProduct.description || 'Heavyweight waffle knit. Woodland camo sleeves. TONTO Studios embroidery.';
   const storyButtonText = storyMedia?.buttonText || `View ${storyTitle}`;
 
@@ -134,7 +134,7 @@ export default function HeroStory({ heroMedia, storyMedia, onShopNow, featuredPr
           </div>
           <div className="hero-story__details">
             <div className="hero-story__swatch" aria-hidden="true">
-              <img src={detailPhoto} alt="" width="2268" height="4032" loading="lazy" decoding="async" />
+              <img src={detailPhoto} alt="" width="2268" height="4032" decoding="async" />
             </div>
             <p className="hero-story__label">{storyLabel}</p>
             <h2>{storyTitle}</h2>

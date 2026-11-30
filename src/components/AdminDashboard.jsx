@@ -4773,14 +4773,15 @@ export default function AdminDashboard({
                         const prod = products.find((p) => p.id === nextId || p.slug === nextId);
                         if (prod) {
                           const imgs = Array.isArray(prod.images) ? prod.images.filter(Boolean) : [];
+                          const prodTitle = prod.title || prod.name || '';
                           updateStory({
                             productId: prod.id,
                             flatLayImage: imgs[0] || prod.image || '',
                             detailImage: imgs[1] || imgs[0] || prod.image || '',
-                            label: prod.brand || 'TONTO MADE',
-                            title: prod.name || '',
+                            label: prod.verifiedBrand || prod.brand || 'TONTO MADE',
+                            title: prodTitle,
                             description: prod.description || '',
-                            buttonText: `View ${prod.name}`
+                            buttonText: `View ${prodTitle}`
                           });
                         } else {
                           updateStory({ productId: nextId });
@@ -4789,15 +4790,19 @@ export default function AdminDashboard({
                       className="w-full px-3 py-2.5 bg-white border border-gray-300 rounded-xs text-[12.5px] font-semibold outline-none"
                     >
                       <option value="__none__">— Disable Scroll Transition (Hero Banner Only) —</option>
-                      {products.map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.name} ({p.category} • ₹{Number(p.price || 0).toLocaleString('en-IN')})
-                        </option>
-                      ))}
+                      {products.map((p) => {
+                        const pTitle = p.title || p.name || p.id;
+                        const pPrice = p.numericPrice ? `₹${Number(p.numericPrice).toLocaleString('en-IN')}` : (p.price || 'Price on enquiry');
+                        return (
+                          <option key={p.id} value={p.id}>
+                            {pTitle} ({p.category} • {pPrice})
+                          </option>
+                        );
+                      })}
                     </select>
                     {selectedStoryProduct && (
                       <p className="text-[11px] text-[#003F25]">
-                        Linked to catalog product: <strong>{selectedStoryProduct.name}</strong> — clicking &ldquo;{story.buttonText || `View ${selectedStoryProduct.name}`}&rdquo; on the homepage opens this product page.
+                        Linked to catalog product: <strong>{selectedStoryProduct.title || selectedStoryProduct.name}</strong> — clicking &ldquo;{story.buttonText || `View ${selectedStoryProduct.title || selectedStoryProduct.name}`}&rdquo; on the homepage opens this product page.
                       </p>
                     )}
                   </div>
@@ -4808,7 +4813,7 @@ export default function AdminDashboard({
                       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-[#F4F5F2] border border-gray-200 rounded-xs p-5">
                         <div className="md:col-span-5 flex items-center justify-center">
                           <img
-                            src={story.flatLayImage || selectedStoryProduct?.image || '/assets/products/tonto-studios-waffle-black-concrete.jpg'}
+                            src={story.flatLayImage || selectedStoryProduct?.images?.[0] || selectedStoryProduct?.image || '/assets/products/tonto-studios-waffle-black-concrete.jpg'}
                             alt={story.title || 'Transition product'}
                             className="max-h-64 w-auto object-contain rounded-xs shadow-sm bg-white p-2"
                           />
@@ -4816,7 +4821,7 @@ export default function AdminDashboard({
                         <div className="md:col-span-7 space-y-2.5">
                           <div className="w-16 h-20 rounded-xs overflow-hidden border border-gray-300 bg-white">
                             <img
-                              src={story.detailImage || selectedStoryProduct?.images?.[1] || selectedStoryProduct?.image || '/assets/products/tonto-studios-waffle-black-front.jpg'}
+                              src={story.detailImage || selectedStoryProduct?.images?.[1] || selectedStoryProduct?.images?.[0] || selectedStoryProduct?.image || '/assets/products/tonto-studios-waffle-black-front.jpg'}
                               alt="Detail swatch"
                               className="w-full h-full object-cover"
                             />
@@ -4825,7 +4830,7 @@ export default function AdminDashboard({
                             {story.label || 'TONTO MADE'}
                           </p>
                           <h4 className="text-xl font-bold text-[#111111]">
-                            {story.title || selectedStoryProduct?.name || 'Waffle Longsleeve'}
+                            {story.title || selectedStoryProduct?.title || selectedStoryProduct?.name || 'Waffle Longsleeve'}
                           </h4>
                           <p className="text-xs text-gray-600 leading-relaxed">
                             {story.description || selectedStoryProduct?.description}
@@ -5017,7 +5022,7 @@ export default function AdminDashboard({
                             <option value="">Auto (Trending)</option>
                             {products.map((p) => (
                               <option key={p.id} value={p.id}>
-                                {p.name}
+                                {p.title || p.name}
                               </option>
                             ))}
                           </select>
@@ -5382,7 +5387,7 @@ export default function AdminDashboard({
                               <option value="">Auto Fallback</option>
                               {products.map((p) => (
                                 <option key={p.id} value={p.id}>
-                                  {p.name}
+                                  {p.title || p.name}
                                 </option>
                               ))}
                             </select>

@@ -23,7 +23,10 @@ export default defineConfig(({ mode }) => {
         ignored: ['**/public/assets/videos/**', '**/*.mp4', '**/*.zip', '**/.git/**']
       },
       proxy: proxyEnabled
-        ? { '/api': { target: apiTarget.replace(/\/api.*$/, ''), changeOrigin: true } }
+        ? {
+            '/api': { target: apiTarget.replace(/\/api.*$/, ''), changeOrigin: true },
+            '/uploads': { target: apiTarget.replace(/\/api.*$/, ''), changeOrigin: true }
+          }
         : undefined
     },
     build: {
