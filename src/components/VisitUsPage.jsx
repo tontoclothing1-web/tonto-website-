@@ -11,7 +11,7 @@ export default function VisitUsPage({ onNavigateHome, onNavigateCollection }) {
   const googleMapsEmbedUrl = "https://maps.google.com/maps?q=Tonto+Clothing+Opposite+Prozone+Mall+Coimbatore&t=&z=16&ie=UTF8&iwloc=&output=embed";
 
   return (
-    <div className="w-full bg-white text-[#111111] pb-24 selection:bg-[#003F25] selection:text-white">
+    <div className="editorial-page w-full pb-24">
       
       {/* 1. Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="max-w-[1600px] mx-auto px-5 sm:px-8 py-4 text-[12px] text-[#79867D] flex items-center justify-between border-b border-[#E0E5E1]">
@@ -43,28 +43,23 @@ export default function VisitUsPage({ onNavigateHome, onNavigateCollection }) {
       </nav>
 
       {/* 2. Page Header */}
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-8 text-center sm:text-left">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F9FAF9] text-[#003F25] text-[11px] font-bold tracking-[0.2em] uppercase rounded-xs border border-[#E0E5E1] mb-3">
-          <MapPin size={13} className="text-[#003F25]" />
-          <span>STORE LOCATION & CONTACT</span>
+      <div className="editorial-masthead editorial-masthead--plain">
+        <div className="editorial-masthead__content">
+          <p className="store-kicker">Coimbatore, Tamil Nadu</p>
+          <h1 className="editorial-title">Visit the showroom</h1>
+          <p className="editorial-lead">Try pieces on, get help with sizing, or pick up your order in person.</p>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-[#111111] font-['Futura_PT_Book',sans-serif]">
-          VISIT TONTO CLOTHING
-        </h1>
-        <p className="text-[13.5px] sm:text-[14.5px] text-[#79867D] mt-2 max-w-xl">
-          Find our physical store in Coimbatore. Drop in for size fittings and in-store pickups.
-        </p>
       </div>
 
       {/* 3. Core Content: Location Details, Phone Number & Map */}
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-10 sm:pt-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Column: Location Details & Phone Number (5 cols) */}
           <div className="lg:col-span-5 space-y-6 text-left">
             
             {/* Card 1: Location Details */}
-            <div className="p-6 sm:p-7 bg-[#F9FAF9] border border-[#E0E5E1] rounded-xs space-y-4 shadow-xs">
+            <div className="editorial-note p-6 sm:p-7 border space-y-4">
               <div className="flex items-center gap-2 text-[#003F25]">
                 <MapPin size={20} strokeWidth={2.2} />
                 <span className="text-[11px] font-mono font-bold tracking-widest uppercase">

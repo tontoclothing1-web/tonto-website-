@@ -37,7 +37,7 @@ export default function VisitUsModal({ isOpen, onClose }) {
 
       {/* Modal Card */}
       <div
-        className="relative w-full max-w-md bg-white border border-[#E0E5E1] shadow-2xl z-10 p-6 sm:p-8 rounded-xs text-left animate-scale-in"
+        className="editorial-dialog relative w-full max-w-md border z-10 p-6 sm:p-8 text-left animate-scale-in"
         role="dialog"
         aria-modal="true"
         aria-labelledby="visit-modal-title"

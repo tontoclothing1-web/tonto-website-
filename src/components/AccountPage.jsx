@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import './StoreFlow.css';
 import { ArrowLeft, User, Package, MapPin, Bell, LogOut, Check, AlertCircle, ArrowUpRight, Shield, RefreshCw, XCircle, Truck } from 'lucide-react';
 import { BRAND_INFO, PRODUCTS } from '../data/products';
 import { auth, orders as ordersApi, account as accountApi, setToken, getToken, clearToken } from '../lib/api';
@@ -281,10 +282,10 @@ export default function AccountPage({
   };
 
   return (
-    <div className="w-full bg-white text-[#111827] pb-24">
+    <div className="store-flow w-full pb-24">
       
       {/* Breadcrumb Navigation */}
-      <div className="max-w-[1600px] mx-auto px-5 sm:px-8 py-4 text-[12px] text-[#79867D] flex items-center justify-between border-b border-[#E0E5E1]">
+      <div className="store-flow__breadcrumbs max-w-[1600px] mx-auto px-5 sm:px-8 py-4 text-[#535e52] flex items-center justify-between border-b border-[var(--tonto-rule)]">
         <div className="flex items-center gap-1.5">
           <button
             onClick={onNavigateHome}
@@ -309,7 +310,11 @@ export default function AccountPage({
       </div>
 
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 pt-10">
-        
+        <div className="store-flow__masthead">
+          <h1>My account</h1>
+          <p>Track order holds, save your measurements, and manage drop alerts.</p>
+        </div>
+
         {!sessionChecked ? (
           <div className="max-w-md mx-auto py-16 text-center text-[12px] uppercase tracking-widest text-[#79867D] flex items-center justify-center gap-2">
             <RefreshCw size={14} className="animate-spin" />
@@ -317,140 +322,143 @@ export default function AccountPage({
           </div>
         ) : !isAuthenticated ? (
           /* AUTHENTICATION FORMS: SIGN IN / REGISTER / RECOVERY */
-          <div className="max-w-md mx-auto border border-[#E0E5E1] p-6 sm:p-8 bg-white shadow-xs">
+          <div className="store-flow__access">
+            <div className="store-flow__access-photo" aria-hidden="true" />
+            <div className="store-flow__form min-w-0 p-5 sm:p-8">
             
-            {/* Header Tabs */}
-            <div className="flex border-b border-[#E0E5E1] mb-6">
-              <button
-                onClick={() => { setAuthMode('signin'); setAuthMessage(null); }}
-                className={`flex-1 pb-3 text-[13px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                  authMode === 'signin'
-                    ? 'border-b-2 border-[#003F25] text-[#003F25]'
-                    : 'text-[#79867D] hover:text-[#003F25]'
-                }`}
-              >
-                Sign In
-              </button>
-              <button
-                onClick={() => { setAuthMode('register'); setAuthMessage(null); }}
-                className={`flex-1 pb-3 text-[13px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                  authMode === 'register'
-                    ? 'border-b-2 border-[#003F25] text-[#003F25]'
-                    : 'text-[#79867D] hover:text-[#003F25]'
-                }`}
-              >
-                Register
-              </button>
-            </div>
-
-            {authMessage && (
-              <div className={`p-3 text-[12px] rounded-xs mb-4 flex items-center gap-2 ${
-                authMessage.type === 'error' ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-green-50 text-green-800 border border-green-200'
-              }`}>
-                {authMessage.type === 'error' ? <AlertCircle size={15} /> : <Check size={15} />}
-                <span>{authMessage.text}</span>
-              </div>
-            )}
-
-            <form onSubmit={handleAuthSubmit} className="space-y-4">
-              {authMode === 'register' && (
-                <>
-                  <div>
-                    <label className="block text-[11px] font-bold text-[#003F25] uppercase mb-1">Full Name</label>
-                    <input
-                      type="text"
-                      required
-                      value={authName}
-                      onChange={(e) => setAuthName(e.target.value)}
-                      placeholder="e.g. Karthik Raja"
-                      className="w-full px-3 py-2.5 text-[13px] border border-gray-300 focus:border-[#003F25] focus:outline-none rounded-xs"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-bold text-[#003F25] uppercase mb-1">WhatsApp / Phone</label>
-                    <input
-                      type="tel"
-                      value={authPhone}
-                      onChange={(e) => setAuthPhone(e.target.value)}
-                      placeholder="+91 98765 43210"
-                      className="w-full px-3 py-2.5 text-[13px] border border-gray-300 focus:border-[#003F25] focus:outline-none rounded-xs"
-                    />
-                  </div>
-                </>
-              )}
-
-              <div>
-                <label className="block text-[11px] font-bold text-[#003F25] uppercase mb-1">Email Address</label>
-                <input
-                  type="email"
-                  required
-                  value={authEmail}
-                  onChange={(e) => setAuthEmail(e.target.value)}
-                  placeholder="name@example.com"
-                  className="w-full px-3 py-2.5 text-[13px] border border-gray-300 focus:border-[#003F25] focus:outline-none rounded-xs"
-                />
+              {/* Header Tabs */}
+              <div className="flex border-b border-[#E0E5E1] mb-6">
+                <button
+                  onClick={() => { setAuthMode('signin'); setAuthMessage(null); }}
+                  className={`flex-1 pb-3 text-[13px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                    authMode === 'signin'
+                      ? 'border-b-2 border-[#003F25] text-[#003F25]'
+                      : 'text-[#79867D] hover:text-[#003F25]'
+                  }`}
+                >
+                  Sign In
+                </button>
+                <button
+                  onClick={() => { setAuthMode('register'); setAuthMessage(null); }}
+                  className={`flex-1 pb-3 text-[13px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                    authMode === 'register'
+                      ? 'border-b-2 border-[#003F25] text-[#003F25]'
+                      : 'text-[#79867D] hover:text-[#003F25]'
+                  }`}
+                >
+                  Register
+                </button>
               </div>
 
-              {authMode !== 'recovery' && (
-                <div>
-                  <div className="flex justify-between items-center mb-1">
-                    <label className="block text-[11px] font-bold text-[#003F25] uppercase">Password</label>
-                    {authMode === 'signin' && (
-                      <button
-                        type="button"
-                        onClick={() => { setAuthMode('recovery'); setAuthMessage(null); }}
-                        className="text-[11px] text-[#79867D] hover:text-[#003F25] underline cursor-pointer"
-                      >
-                        Forgot password?
-                      </button>
-                    )}
-                  </div>
-                  <input
-                    type="password"
-                    required
-                    value={authPassword}
-                    onChange={(e) => setAuthPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="w-full px-3 py-2.5 text-[13px] border border-gray-300 focus:border-[#003F25] focus:outline-none rounded-xs"
-                  />
+              {authMessage && (
+                <div className={`p-3 text-[12px] rounded-xs mb-4 flex items-center gap-2 ${
+                  authMessage.type === 'error' ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-green-50 text-green-800 border border-green-200'
+                }`}>
+                  {authMessage.type === 'error' ? <AlertCircle size={15} /> : <Check size={15} />}
+                  <span>{authMessage.text}</span>
                 </div>
               )}
 
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full py-3.5 bg-[#003F25] hover:bg-[#002e1b] text-white text-[12px] font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2"
-              >
-                {isLoading && <RefreshCw size={14} className="animate-spin" />}
-                <span>
-                  {authMode === 'signin' ? 'Sign In to Account' : authMode === 'register' ? 'Create Account' : 'Send Recovery Link'}
-                </span>
-              </button>
-            </form>
+              <form onSubmit={handleAuthSubmit} className="space-y-4">
+                {authMode === 'register' && (
+                  <>
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#003F25] uppercase mb-1">Full Name</label>
+                      <input
+                        type="text"
+                        required
+                        value={authName}
+                        onChange={(e) => setAuthName(e.target.value)}
+                        placeholder="e.g. Karthik Raja"
+                        className="w-full px-3 py-2.5 text-[13px] border border-gray-300 focus:border-[#003F25] focus:outline-none rounded-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-bold text-[#003F25] uppercase mb-1">WhatsApp / Phone</label>
+                      <input
+                        type="tel"
+                        value={authPhone}
+                        onChange={(e) => setAuthPhone(e.target.value)}
+                        placeholder="+91 98765 43210"
+                        className="w-full px-3 py-2.5 text-[13px] border border-gray-300 focus:border-[#003F25] focus:outline-none rounded-xs"
+                      />
+                    </div>
+                  </>
+                )}
 
-            {authMode === 'recovery' && (
-              <button
-                onClick={() => { setAuthMode('signin'); setAuthMessage(null); }}
-                className="w-full text-center text-[12px] text-[#003F25] underline pt-4 block cursor-pointer"
-              >
-                Back to Sign In
-              </button>
-            )}
+                <div>
+                  <label className="block text-[11px] font-bold text-[#003F25] uppercase mb-1">Email Address</label>
+                  <input
+                    type="email"
+                    required
+                    value={authEmail}
+                    onChange={(e) => setAuthEmail(e.target.value)}
+                    placeholder="name@example.com"
+                    className="w-full px-3 py-2.5 text-[13px] border border-gray-300 focus:border-[#003F25] focus:outline-none rounded-xs"
+                  />
+                </div>
 
-            {/* Security note: the customer portal has one way in — a real
-                account on POST /api/auth/login. No preview bypass. */}
-            {onNavigateAdmin && (
-              <div className="pt-4 text-center border-t border-gray-100 mt-4">
+                {authMode !== 'recovery' && (
+                  <div>
+                    <div className="flex justify-between items-center mb-1">
+                      <label className="block text-[11px] font-bold text-[#003F25] uppercase">Password</label>
+                      {authMode === 'signin' && (
+                        <button
+                          type="button"
+                          onClick={() => { setAuthMode('recovery'); setAuthMessage(null); }}
+                          className="text-[11px] text-[#79867D] hover:text-[#003F25] underline cursor-pointer"
+                        >
+                          Forgot password?
+                        </button>
+                      )}
+                    </div>
+                    <input
+                      type="password"
+                      required
+                      value={authPassword}
+                      onChange={(e) => setAuthPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className="w-full px-3 py-2.5 text-[13px] border border-gray-300 focus:border-[#003F25] focus:outline-none rounded-xs"
+                    />
+                  </div>
+                )}
+
                 <button
-                  type="button"
-                  onClick={onNavigateAdmin}
-                  className="text-[11px] text-[#79867D] hover:text-[#003F25] transition-colors cursor-pointer"
+                  type="submit"
+                  disabled={isLoading}
+                  className="store-flow__primary w-full py-3.5 font-bold uppercase tracking-wide transition-colors cursor-pointer flex items-center justify-center gap-2"
                 >
-                  Store Staff &amp; Director Admin Desk &rarr;
+                  {isLoading && <RefreshCw size={14} className="animate-spin" />}
+                  <span>
+                    {authMode === 'signin' ? 'Sign In to Account' : authMode === 'register' ? 'Create Account' : 'Send Recovery Link'}
+                  </span>
                 </button>
-              </div>
-            )}
+              </form>
 
+              {authMode === 'recovery' && (
+                <button
+                  onClick={() => { setAuthMode('signin'); setAuthMessage(null); }}
+                  className="w-full text-center text-[12px] text-[#003F25] underline pt-4 block cursor-pointer"
+                >
+                  Back to Sign In
+                </button>
+              )}
+
+              {/* Security note: the customer portal has one way in — a real
+                  account on POST /api/auth/login. No preview bypass. */}
+              {onNavigateAdmin && (
+                <div className="pt-4 text-center border-t border-gray-100 mt-4">
+                  <button
+                    type="button"
+                    onClick={onNavigateAdmin}
+                    className="text-[11px] text-[#79867D] hover:text-[#003F25] transition-colors cursor-pointer"
+                  >
+                    Store Staff &amp; Director Admin Desk
+                  </button>
+                </div>
+              )}
+
+            </div>
           </div>
         ) : (
           /* AUTHENTICATED DASHBOARD */
@@ -458,9 +466,9 @@ export default function AccountPage({
             
             {/* Left Nav (3 cols) */}
             <div className="md:col-span-4 lg:col-span-3">
-              <div className="border border-[#E0E5E1] p-5 mb-4 bg-white">
+              <div className="border border-[var(--tonto-rule)] p-5 mb-4 bg-[#ffffff]">
                 <div className="flex items-center gap-3 pb-4 border-b border-gray-100">
-                  <div className="w-10 h-10 rounded-full bg-[#003F25] text-white flex items-center justify-center font-bold text-sm">
+                  <div className="w-10 h-10 rounded-full bg-[var(--tonto-paper)] text-[#17231b] flex items-center justify-center font-bold text-sm">
                     {userProfile.name.charAt(0)}
                   </div>
                   <div>
@@ -523,7 +531,7 @@ export default function AccountPage({
                   onClick={onNavigateAdmin}
                   className="w-full py-1.5 text-center text-[11px] text-[#003F25] font-semibold hover:underline cursor-pointer"
                 >
-                  Admin Desk Access &rarr;
+                  Admin Desk Access
                 </button>
               )}
             </div>

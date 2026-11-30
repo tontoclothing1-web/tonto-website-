@@ -128,7 +128,7 @@ export default function AboutUsPage({
   };
 
   return (
-    <div className="w-full bg-white text-[#111111] pb-24 text-left font-['Futura_PT_Book',sans-serif]">
+    <div className="editorial-page w-full pb-24 text-left">
       
       {/* 1. Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="max-w-[1600px] mx-auto px-5 sm:px-8 py-3 text-[12px] text-[#79867D] flex items-center justify-between border-b border-[#EAEAEA]">
@@ -160,16 +160,14 @@ export default function AboutUsPage({
       </nav>
 
       {/* 2. Simple Page Title Header */}
-      <div className="w-full max-w-[1600px] mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-8 text-center">
-        <span className="text-[11px] font-bold tracking-[0.2em] text-[#003F25] uppercase block mb-2 font-mono">
-          ATELIER MANIFESTO • COIMBATORE, INDIA
-        </span>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[0.04em] text-black uppercase mb-3">
-          {aboutMedia?.headline || 'ABOUT TONTO'}
-        </h1>
-        <p className="text-[14px] sm:text-[15px] text-[#666666] max-w-xl mx-auto leading-relaxed">
-          {aboutMedia?.description || 'Same Stories, Different People. Crafting substantial, heavyweight streetwear with brutalist drape and generational Indian textile mastery.'}
-        </p>
+      <div className="editorial-masthead editorial-masthead--forest">
+        <div className="editorial-masthead__content">
+          <p className="store-kicker">Coimbatore, India</p>
+          <h1 className="editorial-title">{aboutMedia?.headline || 'About TONTO'}</h1>
+          <p className="editorial-lead">
+            {aboutMedia?.description || 'Same stories, different people. Heavyweight streetwear shaped by the textile craft of Coimbatore.'}
+          </p>
+        </div>
       </div>
 
       {/* 3. Section: Brand Story (Clear & Direct) */}
@@ -185,16 +183,8 @@ export default function AboutUsPage({
                 className="w-full h-full object-cover"
                 loading="eager"
               />
-              <div className="absolute top-3 left-3 px-2.5 py-1 bg-white/95 text-[10.5px] font-bold text-[#003F25] uppercase tracking-wider border border-[#E0E5E1]">
-                EST. COIMBATORE // 2024
-              </div>
               <div className="absolute bottom-4 left-4 right-4 bg-black/80 backdrop-blur-xs text-white p-3.5 border border-white/10">
-                <p className="text-[11px] font-mono text-[#86EFAC] uppercase tracking-widest mb-0.5">
-                  THE SOUTH INDIAN TEXTILE CAPITAL
-                </p>
-                <p className="text-[12.5px] font-medium leading-snug">
-                  100% Combed Cotton • Architectural Unisex Cuts • Generational Spinning
-                </p>
+                <p className="store-kicker text-[var(--tonto-paper)]">Coimbatore atelier</p>
               </div>
             </div>
           </div>
@@ -205,8 +195,8 @@ export default function AboutUsPage({
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#003F25] block mb-2 font-mono">
                 ORIGIN & PURPOSE
               </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-black leading-tight">
-                OUR BRAND STORY
+              <h2 className="editorial-story-heading">
+                Our story
               </h2>
             </div>
 
@@ -223,14 +213,10 @@ export default function AboutUsPage({
             </p>
 
             {/* Blockquote */}
-            <div className="p-5 sm:p-6 bg-[#F9FAF9] border-l-3 border-[#003F25] border border-[#EAEAEA] rounded-xs">
-              <p className="text-[14px] sm:text-[15px] font-semibold text-[#003F25] italic leading-relaxed">
-                "Same Stories, Different People. We don't make disposable fast-fashion merch. We engineer garments with physical substance, sculpted drop-shoulder drape, and honest Indian manufacturing."
-              </p>
-              <span className="text-[11px] text-[#79867D] uppercase font-bold tracking-wider block mt-2">
-                — TONTO ATELIER LAB, COIMBATORE
-              </span>
-            </div>
+            <blockquote className="editorial-quote">
+              “Same Stories, Different People. We don't make disposable fast-fashion merch. We engineer garments with physical substance, sculpted drop-shoulder drape, and honest Indian manufacturing.”
+              <cite>TONTO Atelier, Coimbatore</cite>
+            </blockquote>
           </div>
 
         </div>

@@ -189,7 +189,7 @@ export default function OfferModal({ isOpen, onClose, onNavigateCollection, onCr
 
       {/* Main Dialog Modal with smooth scale & settle easing */}
       <div
-        className={`relative w-full max-w-[840px] bg-white border border-[#E0E5E1] shadow-2xl z-10 rounded-sm overflow-hidden flex flex-col md:flex-row my-auto text-left max-h-[92dvh] overflow-y-auto transform transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`editorial-dialog relative w-full max-w-[840px] border z-10 overflow-hidden flex flex-col md:flex-row my-auto text-left max-h-[92dvh] overflow-y-auto transform transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isVisible
             ? 'opacity-100 scale-100 translate-y-0'
             : 'opacity-0 scale-[0.95] translate-y-3'

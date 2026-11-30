@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { lockScroll, unlockScroll } from '../lib/scrollLock';
-import { X, Trash2, Plus, Minus, ArrowUpRight, Send, Copy, Check, ShoppingBag } from 'lucide-react';
+import { X, Trash2, Plus, Minus, Send, Copy, Check, ShoppingBag } from 'lucide-react';
 import { BRAND_INFO } from '../data/products';
+import './StoreFlow.css';
 
 export default function CartDrawer({
   isOpen,
@@ -63,14 +64,14 @@ export default function CartDrawer({
       />
 
       {/* Drawer Container */}
-      <div className="relative w-full max-w-[420px] sm:max-w-[460px] h-full bg-white shadow-2xl z-10 flex flex-col justify-between text-left animate-slide-left">
+      <div className="store-flow-panel relative w-full max-w-[460px] h-full shadow-2xl z-10 flex flex-col justify-between text-left animate-slide-left" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
         
         {/* Header */}
-        <div className="p-4 sm:p-6 border-b border-[#E0E5E1] flex items-center justify-between">
+        <div className="store-flow-panel__header flex items-center justify-between">
           <div className="flex items-center gap-2">
             <ShoppingBag size={18} className="text-[#003F25]" strokeWidth={2.2} />
-            <h2 className="text-[13px] sm:text-[14px] font-extrabold tracking-[0.08em] text-[#003F25] uppercase">
-              YOUR BAG ({totalQuantity})
+            <h2 id="cart-drawer-title" className="font-extrabold">
+              Your bag ({totalQuantity})
             </h2>
           </div>
           <button
@@ -88,7 +89,7 @@ export default function CartDrawer({
             cartItems.map((item) => (
               <div
                 key={`${item.id}-${item.size}`}
-                className="p-3 border border-[#E0E5E1] rounded-xs flex gap-3.5 items-start group relative hover:border-[#003F25]/40 transition-colors"
+                className="store-flow-panel__row p-3 flex gap-3.5 items-start group relative transition-colors"
               >
                 <img
                   src={item.image || item.images?.[0]}
@@ -144,22 +145,15 @@ export default function CartDrawer({
               </div>
             ))
           ) : (
-            <div className="py-24 text-center flex flex-col items-center">
-              <div className="w-12 h-12 rounded-full bg-[#F5F5F5] flex items-center justify-center text-[#79867D] mb-3">
-                <ShoppingBag size={22} strokeWidth={1.5} />
-              </div>
-              <p className="text-[14px] font-bold text-[#003F25] uppercase mb-1">
-                Your bag is empty
-              </p>
-              <p className="text-[12px] text-[#79867D] max-w-xs mb-6">
-                Explore our curated thrift, surplus, and washed denim pieces.
-              </p>
+            <div className="store-flow__empty mt-2">
+              <ShoppingBag size={28} strokeWidth={1.5} />
+              <strong>Your bag is empty</strong>
               <button
                 onClick={() => {
                   onClose();
                   onShopAll();
                 }}
-                className="px-6 py-2.5 bg-[#003F25] text-white text-[12px] font-bold uppercase tracking-wider hover:bg-[#002e1b] transition-colors cursor-pointer"
+                className="store-flow__primary mt-2 px-5 py-2.5 font-bold uppercase tracking-wide transition-colors cursor-pointer"
               >
                 Explore Collection
               </button>
@@ -169,7 +163,7 @@ export default function CartDrawer({
 
         {/* Bottom Checkout & Actions */}
         {cartItems.length > 0 && (
-          <div className="p-5 sm:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] border-t border-[#E0E5E1] bg-white space-y-3">
+          <div className="p-5 sm:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] border-t border-[var(--tonto-rule)] bg-[#ffffff] space-y-3">
             <div className="flex justify-between items-center text-[13px] font-bold text-[#003F25] pb-2 border-b border-gray-100">
               <span>Total Pieces</span>
               <span>{totalQuantity} Items</span>
@@ -184,10 +178,9 @@ export default function CartDrawer({
                 onClose();
                 if (onNavigateCheckout) onNavigateCheckout();
               }}
-              className="w-full py-3.5 bg-[#003F25] hover:bg-[#002e1b] text-white text-[13px] font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
+              className="store-flow__primary w-full px-4 py-3.5 font-bold tracking-wide uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <span>Proceed to Checkout</span>
-              <ArrowUpRight size={15} />
             </button>
 
             <button
@@ -236,7 +229,6 @@ export default function CartDrawer({
                 className="py-2.5 border border-[#003F25] text-[#003F25] text-[11px] font-bold tracking-wider uppercase hover:bg-gray-50 transition-colors flex items-center justify-center gap-1 cursor-pointer"
               >
                 <span>Order Enquiry</span>
-                <ArrowUpRight size={13} />
               </button>
 
               <button

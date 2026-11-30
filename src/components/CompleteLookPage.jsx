@@ -128,10 +128,10 @@ export default function CompleteLookPage({
   };
 
   return (
-    <div className="w-full bg-[#FAFBF9] min-h-screen min-h-dvh pb-24 text-left">
+    <div className="editorial-page w-full min-h-screen min-h-dvh pb-24 text-left">
       
       {/* Top Breadcrumb Header */}
-      <div className="bg-white border-b border-[#E0E5E1]">
+      <div className="border-b border-[var(--tonto-rule)]">
         <div className="max-w-[1600px] mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between text-[12px] text-[#79867D]">
           <div className="flex items-center gap-2">
             <button
@@ -169,8 +169,8 @@ export default function CompleteLookPage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* LEFT 6-COL: Editorial Look Photo & Video Media */}
-          <div className="lg:col-span-6 lg:sticky lg:top-24 space-y-4">
-            <div className="relative aspect-[3/4.2] sm:aspect-[3/4] bg-[#111111] border border-[#E0E5E1] overflow-hidden rounded-xs shadow-lg group">
+          <div className="editorial-look-sticky lg:col-span-6 lg:sticky space-y-4">
+            <div className="relative aspect-[3/4.2] sm:aspect-[3/4] bg-[#142b21] overflow-hidden group">
               {(() => {
                 const isVideo = Boolean(look.video) || look.mediaType === 'video' || (typeof look.image === 'string' && (look.image.endsWith('.mp4') || look.image.endsWith('.webm') || look.image.startsWith('data:video/')));
                 const videoSrc = look.video || (isVideo ? look.image : null);
@@ -197,24 +197,9 @@ export default function CompleteLookPage({
                 );
               })()}
 
-              {/* Editorial Badges */}
-              <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
-                <span className="px-3 py-1 bg-white/95 backdrop-blur-xs text-[#003F25] text-[10.5px] font-bold uppercase tracking-widest border border-gray-200 rounded-xs shadow-xs">
-                  COMPLETE COSTUME • {items.length} PIECES
-                </span>
-                <span className="px-2.5 py-0.5 bg-black/75 text-white text-[10px] font-mono uppercase tracking-wider rounded-xs backdrop-blur-xs w-fit">
-                  COIMBATORE EDITORIAL ARCHIVE
-                </span>
-              </div>
-
-              {/* Interactive Tag Indicators on Look Visual */}
-              <div className="absolute bottom-4 left-4 right-4 z-10 p-3 bg-black/70 backdrop-blur-md rounded-xs border border-white/15 text-white flex items-center justify-between text-[11.5px]">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="font-semibold uppercase tracking-wider">All Tagged Pieces Matched For Fit</span>
-                </div>
-                <span className="font-mono text-white/80">{items.length} Curated Items</span>
-              </div>
+              <p className="store-kicker absolute bottom-4 left-4 z-10 bg-[var(--tonto-paper)] text-[#17231b] px-3 py-2">
+                {items.length} pieces
+              </p>
             </div>
 
             {/* Included Garments Thumbnails Gallery */}
@@ -253,17 +238,14 @@ export default function CompleteLookPage({
           <div className="lg:col-span-6 space-y-6">
             
             {/* Header info */}
-            <div className="bg-white border border-[#E0E5E1] p-6 sm:p-8 rounded-xs space-y-3">
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 bg-[#003F25] text-white text-[10.5px] font-bold uppercase tracking-widest rounded-xs">
-                <Sparkles size={11} />
-                <span>EXACT CURATED LOOK</span>
-              </div>
+            <div className="bg-[#ffffff] border border-[var(--tonto-rule)] p-6 sm:p-8 space-y-3">
+              <p className="store-kicker">Shop the look</p>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#003F25] font-['Futura_PT_Book',sans-serif]">
+              <h1 className="editorial-title editorial-title--medium">
                 {look.title}
               </h1>
 
-              <p className="text-[13px] text-[#4B5563] leading-relaxed">
+              <p className="text-base text-[#4b594e] leading-relaxed">
                 {look.description || "A complete head-to-toe unisex streetwear outfit styled and balanced by TONTO. Engineered with coordinating drape, fabric weights, and wash treatments."}
               </p>
 

@@ -1,9 +1,10 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
-import { ArrowLeft, ArrowRight, Volume2, VolumeX, Sparkles, ChevronUp } from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
 import { SHOPPABLE_LOOKS, PRODUCTS } from '../data/products';
 import { useCenteredCarousel } from '../hooks/useCenteredCarousel';
+import './ShoppableLooks.css';
 
-export default function ShoppableLooks({ products = PRODUCTS, onSelectProduct, onQuickView, onOpenLook, customLooks }) {
+export default function ShoppableLooks({ products = PRODUCTS, onSelectProduct, onQuickView, onOpenLook, customLooks, sectionHeading }) {
   const rawLooks = customLooks && customLooks.length > 0 ? customLooks : SHOPPABLE_LOOKS;
   
   // Format looks with authentic Rupee formatting
@@ -213,45 +214,36 @@ export default function ShoppableLooks({ products = PRODUCTS, onSelectProduct, o
       ref={sectionRef}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Shop The Look Video Carousel"
-      className="w-full bg-white py-10 sm:py-14 border-b border-[#E0E5E1] select-none overflow-hidden content-visibility-auto"
+      aria-labelledby="shop-the-look-title"
+      className="shoppable-looks select-none overflow-hidden content-visibility-auto"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Sleek Minimalist mnml.la Style Header */}
-      <div className="w-full max-w-[1600px] mx-auto px-5 sm:px-8 mb-6 sm:mb-8 flex items-end justify-between">
-        <div>
-          <h2 className="text-[17px] sm:text-[20px] font-bold tracking-wider text-[#111111] uppercase font-['Futura_PT_Book',sans-serif]">
-            SHOP THE LOOK
-          </h2>
-          <p className="text-[12px] sm:text-[13px] text-[#767676] mt-0.5">
-            Curated streetwear ensembles — tap any look to shop the exact full costume.
-          </p>
-        </div>
+      <div className="home-shell shoppable-looks__header">
+        <h2 id="shop-the-look-title" className="shoppable-looks__title">
+          {!sectionHeading || sectionHeading === 'Shop the look' ? <>Shop the <em>look</em></> : sectionHeading}
+        </h2>
 
-        {/* Minimal Navigation Arrows */}
-        <div className="flex items-center gap-2">
+        <div className="home-rail__controls shoppable-looks__controls">
           <button
             type="button"
             onClick={handlePrev}
-            className="w-8 h-8 rounded-full border border-gray-200 bg-white hover:bg-black hover:text-white text-gray-800 flex items-center justify-center transition-colors cursor-pointer shadow-xs active:scale-95 focus-visible:ring-2 focus-visible:ring-[#003F25]"
             aria-label="Previous look"
           >
-            <ArrowLeft size={14} />
+            Prev
           </button>
           <button
             type="button"
             onClick={handleNext}
-            className="w-8 h-8 rounded-full border border-gray-200 bg-white hover:bg-black hover:text-white text-gray-800 flex items-center justify-center transition-colors cursor-pointer shadow-xs active:scale-95 focus-visible:ring-2 focus-visible:ring-[#003F25]"
             aria-label="Next look"
           >
-            <ArrowRight size={14} />
+            Next
           </button>
         </div>
       </div>
 
       {/* FULL-BLEED NATIVE SCROLL-SNAP STRIP WITH MOMENTUM DRAG */}
-      <div className="relative w-full overflow-hidden py-4 sm:py-8">
+      <div className="relative w-full overflow-hidden">
         <div
           ref={containerRef}
           onMouseDown={handleMouseDown}
@@ -260,7 +252,9 @@ export default function ShoppableLooks({ products = PRODUCTS, onSelectProduct, o
           onTouchEnd={handleTouchEnd}
           onKeyDown={handleKeyDown}
           tabIndex={0}
-          className={`relative w-full overflow-x-auto flex items-start no-scrollbar select-none outline-none ${
+          role="group"
+          aria-label="Browse styled outfits"
+          className={`shoppable-looks__track relative w-full overflow-x-auto flex items-start no-scrollbar ${
             isDragging ? 'cursor-grabbing' : 'cursor-grab'
           }`}
           style={{
@@ -312,10 +306,10 @@ export default function ShoppableLooks({ products = PRODUCTS, onSelectProduct, o
                 <div
                   ref={(el) => (cardMediaRefs.current[idx] = el)}
                   data-card-media="true"
-                  className={`relative w-full aspect-[380/500] sm:aspect-[380/530] overflow-hidden bg-[#111111] border transition-[box-shadow,border-color,ring-color] duration-300 ${
+                  className={`shoppable-looks__media relative w-full overflow-hidden border transition-[box-shadow,border-color,ring-color] duration-300 ${
                     isCenter
-                      ? 'border-black ring-2 ring-black shadow-[0_20px_48px_rgba(0,0,0,0.28)]'
-                      : 'border-gray-200 ring-0 shadow-xs'
+                      ? 'border-[#142b21] ring-1 ring-[#142b21]'
+                      : 'border-[var(--tonto-rule)]'
                   }`}
                 >
                   {isVideo && videoSrc ? (
@@ -347,14 +341,6 @@ export default function ShoppableLooks({ products = PRODUCTS, onSelectProduct, o
                     />
                   )}
 
-                  {/* Center Card Featured Indicator */}
-                  {isCenter && (
-                    <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 px-2.5 py-1 bg-black/80 text-white text-[10px] font-bold uppercase tracking-wider rounded-full backdrop-blur-xs shadow-md pointer-events-none">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#003F25] animate-pulse" />
-                      <span>FEATURED LOOK</span>
-                    </div>
-                  )}
-
                   {/* mnml.la Style Video Text Overlay */}
                   {look.tag && isVideo && (
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none p-4">
@@ -364,67 +350,43 @@ export default function ShoppableLooks({ products = PRODUCTS, onSelectProduct, o
                     </div>
                   )}
 
-                  {/* Center Card Pagination Dots (Bottom-Left, mnml.la signature) */}
-                  {isCenter && (
-                    <div className="absolute bottom-3 left-3 z-20 flex items-center gap-1 pointer-events-none transition-opacity duration-300">
-                      <span className="w-1.5 h-1.5 rounded-full bg-white shadow-xs" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-white/50 shadow-xs" />
-                    </div>
-                  )}
-
                   {/* Circular Audio Speaker Button (Bottom-Right, mnml.la signature) */}
-                  <button
+                  {isVideo && <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       setIsMuted((prev) => !prev);
                     }}
-                    className="absolute bottom-3 right-3 z-20 w-8 h-8 rounded-full bg-black/55 hover:bg-black/85 text-white flex items-center justify-center backdrop-blur-xs transition-colors cursor-pointer shadow-md focus-visible:ring-2 focus-visible:ring-white"
+                    className="absolute bottom-3 right-3 z-20 size-10 bg-[#142b21] hover:bg-black text-white flex items-center justify-center transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-white"
                     title={isMuted ? "Unmute audio" : "Mute audio"}
                     aria-label={isMuted ? "Unmute audio" : "Mute audio"}
                   >
                     {isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
-                  </button>
-
-                  {/* Interactive Buy Exact Look Center Overlay (Smooth hover reveal, zero jumping) */}
-                  <div className="absolute inset-x-0 bottom-12 flex items-center justify-center px-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none group-hover:pointer-events-auto">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleLookClick(look);
-                      }}
-                      className="px-3.5 py-1.5 bg-white/95 hover:bg-white text-black hover:text-[#003F25] text-[10px] font-extrabold uppercase tracking-widest rounded-xs shadow-lg backdrop-blur-xs flex items-center gap-1.5 transition-all cursor-pointer border border-gray-200"
-                    >
-                      <Sparkles size={11} className="text-[#003F25]" />
-                      <span>BUY EXACT LOOK ({itemsCount} PIECES)</span>
-                    </button>
-                  </div>
+                  </button>}
                 </div>
 
-                {/* mnml.la Bottom Product Card Underneath Media - NEVER SCALED OR BLURRED */}
-                <div
+                <button
+                  type="button"
+                  tabIndex={isCenter ? 0 : -1}
                   onClick={(e) => {
                     e.stopPropagation();
                     handleLookClick(look);
                   }}
-                  className={`mt-2 p-2 sm:p-2.5 bg-white border flex items-center justify-between transition-all duration-300 cursor-pointer ${
-                    isCenter ? 'border-black ring-1 ring-black/30 shadow-md' : 'border-gray-200 shadow-xs hover:border-gray-400'
-                  }`}
+                  className={`shoppable-looks__caption ${isCenter ? 'shoppable-looks__caption--active' : ''}`}
                 >
                   <div className="flex items-center gap-2.5 overflow-hidden">
                     <img
                       src={thumbImg}
-                      alt={look.title}
+                      alt=""
                       loading="lazy"
                       className="w-11 h-13 object-cover border border-gray-100 flex-shrink-0"
                     />
                     <div className="flex flex-col overflow-hidden text-left font-['Futura_PT_Book',sans-serif]">
-                      <span className="text-[12px] font-bold text-[#111111] uppercase tracking-tight truncate">
+                      <span className="text-sm font-bold truncate">
                         {look.shortTitle || look.title}
                       </span>
                       {look.fit && (
-                        <span className="text-[10px] text-gray-500 truncate -mt-0.5">
+                        <span className="text-xs text-[#475349] truncate">
                           {look.fit}
                         </span>
                       )}
@@ -441,10 +403,8 @@ export default function ShoppableLooks({ products = PRODUCTS, onSelectProduct, o
                     </div>
                   </div>
 
-                  <div className="p-1 text-gray-600 hover:text-black flex-shrink-0">
-                    <ChevronUp size={16} strokeWidth={2.5} />
-                  </div>
-                </div>
+                  <span className="shoppable-looks__count">{itemsCount} pieces</span>
+                </button>
 
               </div>
             );
@@ -452,8 +412,7 @@ export default function ShoppableLooks({ products = PRODUCTS, onSelectProduct, o
         </div>
       </div>
 
-      {/* Bottom Center Indicator Dots - Smoothly animates into pill shape */}
-      <div className="flex items-center justify-center gap-1.5 mt-7">
+      <div className="shoppable-looks__pagination" role="group" aria-label="Choose a look">
         {baseLooks.map((_, i) => (
           <button
             key={i}
@@ -465,9 +424,7 @@ export default function ShoppableLooks({ products = PRODUCTS, onSelectProduct, o
               if (diff < -totalBase / 2) diff += totalBase;
               scrollToIndex(activeIndex + diff);
             }}
-            className={`h-1.5 rounded-full transition-all duration-350 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#003F25] ${
-              i === normalizedActive ? 'w-6 bg-black' : 'w-1.5 bg-gray-300 hover:bg-gray-400'
-            }`}
+            aria-current={i === normalizedActive ? 'true' : undefined}
             aria-label={`Jump to look ${i + 1} of ${totalBase}`}
           />
         ))}

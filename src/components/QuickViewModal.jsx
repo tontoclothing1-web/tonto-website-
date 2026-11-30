@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { lockScroll, unlockScroll } from '../lib/scrollLock';
-import { X, ArrowUpRight, Check, Bookmark, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, Check, Bookmark, ChevronLeft, ChevronRight } from 'lucide-react';
+import './StoreFlow.css';
 
 export default function QuickViewModal({
   product,
@@ -81,7 +82,7 @@ export default function QuickViewModal({
 
       {/* Card Dialog */}
       <div
-        className="relative w-full max-w-3xl bg-white border border-[#E0E5E1] shadow-2xl z-10 overflow-y-auto max-h-[92vh] flex flex-col md:flex-row my-auto animate-scale-up"
+        className="store-flow-panel relative w-full max-w-4xl shadow-2xl z-10 overflow-y-auto max-h-[92svh] flex flex-col md:flex-row my-auto animate-scale-up"
         role="dialog"
         aria-modal="true"
         aria-labelledby="quickview-title"
@@ -89,14 +90,14 @@ export default function QuickViewModal({
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-3.5 right-3.5 z-30 p-2 text-[#003F25] hover:opacity-70 transition-opacity bg-white/80 hover:bg-white rounded-full focus:outline-none focus:ring-1 focus:ring-[#003F25]"
+          className="absolute top-3.5 right-3.5 z-30 w-11 h-11 grid place-items-center border border-[#17231b] text-[#17231b] bg-white hover:bg-[var(--tonto-wash)] transition-colors cursor-pointer"
           aria-label="Close dialog"
         >
           <X size={19} strokeWidth={2} />
         </button>
 
         {/* Left: Product Image & Gallery */}
-        <div className="w-full md:w-1/2 bg-[#F9F9F9] relative flex flex-col justify-between select-none">
+        <div className="w-full md:w-1/2 bg-[var(--tonto-wash)] relative flex flex-col justify-between select-none">
           <div
             className="relative aspect-[3/4] w-full overflow-hidden bg-[#F5F5F5] touch-pan-y"
             onTouchStart={handleTouchStart}
@@ -181,23 +182,18 @@ export default function QuickViewModal({
         </div>
 
         {/* Right: Product Details & Enquiry Action */}
-        <div className="w-full md:w-1/2 p-6 sm:p-8 flex flex-col justify-between text-left">
+        <div className="w-full md:w-1/2 p-5 sm:p-8 md:pt-14 flex flex-col justify-between text-left">
           <div>
-            {/* Subtitle */}
-            <p className="text-[11px] font-semibold text-[#79867D] uppercase tracking-[0.15em] mb-1.5">
-              TONTO / UNISEX
-            </p>
-
             {/* Title */}
             <h2
               id="quickview-title"
-              className="text-xl sm:text-2xl font-extrabold text-[#003F25] uppercase tracking-tight mb-3"
+              className="store-flow-panel__title font-extrabold text-[#17231b] mb-3"
             >
               {product.title}
             </h2>
 
             {/* Description */}
-            <p className="text-[13px] text-[#4B5563] leading-relaxed mb-6">
+            <p className="text-base text-[#535e52] leading-snug mb-5">
               {product.description}
             </p>
 
@@ -265,7 +261,7 @@ export default function QuickViewModal({
                 onClose();
                 if (onAddToCart) onAddToCart(product, selectedSize);
               }}
-              className="w-full py-3.5 bg-[#003F25] hover:bg-[#002e1b] text-white text-[13px] font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm focus:outline-none focus:ring-2 focus:ring-[#003F25]"
+              className="store-flow__primary w-full px-3 py-3.5 font-bold tracking-wide uppercase transition-colors cursor-pointer"
             >
               <span>Add to Bag {selectedSize ? `(${selectedSize})` : ''}</span>
             </button>
@@ -279,7 +275,6 @@ export default function QuickViewModal({
               className="w-full py-3 border border-[#003F25] text-[#003F25] hover:bg-[#F9FAF9] text-[12px] font-bold tracking-wider uppercase flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               <span>Ask about this piece</span>
-              <ArrowUpRight size={15} strokeWidth={2} />
             </button>
 
             <div className="pt-1 flex items-center justify-between text-[11px] text-[#79867D]">
@@ -292,7 +287,7 @@ export default function QuickViewModal({
                   }}
                   className="text-[#003F25] font-semibold underline hover:opacity-80"
                 >
-                  View full details ↗
+                  View full details
                 </button>
               )}
             </div>

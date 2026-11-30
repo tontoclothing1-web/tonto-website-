@@ -3,9 +3,31 @@ import { SHOPPABLE_LOOKS } from './products';
 export const DEFAULT_CMS_CONTENT = {
   hero: {
     image: '/assets/hero-banner-clean.jpg',
+    mobileImage: '/assets/hero-banner-mobile.jpg',
     tagline: 'THRIFT / IMPORTED / SURPLUS',
     headline: 'MADE TO BE DIFFERENT',
-    buttonText: 'SHOP THE NEW ARRIVALS'
+    buttonText: 'SHOP THE NEW ARRIVALS',
+    discoverText: 'Discover TONTO Made',
+    story: {
+      productId: 'tonto-studios-waffle-black',
+      flatLayImage: '/assets/products/tonto-studios-waffle-black-concrete.jpg',
+      detailImage: '/assets/products/tonto-studios-waffle-black-front.jpg',
+      label: 'TONTO MADE',
+      title: 'Waffle Longsleeve',
+      description: 'Heavyweight waffle knit. Woodland camo sleeves. TONTO Studios embroidery.',
+      buttonText: 'View Waffle Longsleeve'
+    },
+    trendingSection: {
+      heading: 'Trending styles',
+      linkText: 'Shop the collection',
+      productIds: []
+    },
+    categoriesSection: {
+      heading: 'Shop by category'
+    },
+    shoppableSection: {
+      heading: 'Shop the look'
+    }
   },
   graphicBanner: {
     image: '/assets/campaign-graphic-clean-orig.jpg',
@@ -15,6 +37,7 @@ export const DEFAULT_CMS_CONTENT = {
   },
   lookbookBanner: {
     image: '/assets/lookbook-banner-clean.jpg',
+    kicker: 'Designed in Coimbatore',
     headline: 'TONTO MADE',
     buttonText: 'explore tonto made'
   },
@@ -22,6 +45,16 @@ export const DEFAULT_CMS_CONTENT = {
     badge: 'IN-HOUSE ATELIER • COIMBATORE',
     headline: 'TONTO MADE',
     description: 'Beyond curation. Proprietary cuts, heavyweight custom-milled textiles, and distinct garment washes — patterned, tailored, and hand-finished in small batches under our own roof in Coimbatore.',
+    studioHeading: 'Studio signatures',
+    studioDescription: 'Proprietary drop-shoulder cuts, heavyweight custom-milled waffle knits, and distinct garment washes developed in Coimbatore.',
+    studioLinkText: 'Explore all pieces',
+    featuredProductIds: [
+      'tonto-studios-waffle-black',
+      'tonto-waffle-white-blue',
+      'chain-print-denim',
+      'extra-wide-denim',
+      'black-denim-shirt'
+    ],
     card1Image: '/assets/branding/tonto-tags.jpg',
     card1Tag: 'ARCHIVE TAGGING',
     card1Title: 'CUSTOM HARDWARE & LABELS',
@@ -99,7 +132,17 @@ export const DEFAULT_CMS_CONTENT = {
     title: 'UNLOCK 15% OFF',
     subtitle: 'Enter your email to reveal your private 15% discount code and receive priority access to limited surplus & denim releases.',
     buttonText: 'REVEAL 15% OFF CODE',
-    promoCode: 'TONTO15'
+    promoCode: 'TONTO15',
+    dropWaitlist: {
+      image: '/assets/editorial/editorial-seated-camo.jpg',
+      caption: 'TONTO Made waffle knit',
+      kicker: 'First access',
+      headline: 'Drop 01.',
+      description: 'Get lookbook previews and early access to our first in-house capsule.',
+      dropName: 'TONTO Drop 01',
+      buttonText: 'Join the waitlist',
+      offerLinkText: 'Claim 15% off your first order'
+    }
   }
 };
 
@@ -112,11 +155,37 @@ export function mergeCmsWithDefaults(base = {}) {
   if (!base || typeof base !== 'object') return { ...DEFAULT_CMS_CONTENT };
 
   const rawHero = base.hero || {};
+  const rawStory = rawHero.story || {};
+  const rawTrending = rawHero.trendingSection || {};
+  const rawCatSection = rawHero.categoriesSection || {};
+  const rawShoppableSection = rawHero.shoppableSection || {};
   const hero = {
     image: rawHero.image || DEFAULT_CMS_CONTENT.hero.image,
+    mobileImage: rawHero.mobileImage ?? DEFAULT_CMS_CONTENT.hero.mobileImage,
     tagline: rawHero.tagline || DEFAULT_CMS_CONTENT.hero.tagline,
     headline: rawHero.headline || DEFAULT_CMS_CONTENT.hero.headline,
     buttonText: rawHero.buttonText || DEFAULT_CMS_CONTENT.hero.buttonText,
+    discoverText: rawHero.discoverText ?? DEFAULT_CMS_CONTENT.hero.discoverText,
+    story: {
+      productId: rawStory.productId !== undefined ? rawStory.productId : DEFAULT_CMS_CONTENT.hero.story.productId,
+      flatLayImage: rawStory.flatLayImage ?? DEFAULT_CMS_CONTENT.hero.story.flatLayImage,
+      detailImage: rawStory.detailImage ?? DEFAULT_CMS_CONTENT.hero.story.detailImage,
+      label: rawStory.label ?? DEFAULT_CMS_CONTENT.hero.story.label,
+      title: rawStory.title ?? DEFAULT_CMS_CONTENT.hero.story.title,
+      description: rawStory.description ?? DEFAULT_CMS_CONTENT.hero.story.description,
+      buttonText: rawStory.buttonText ?? DEFAULT_CMS_CONTENT.hero.story.buttonText,
+    },
+    trendingSection: {
+      heading: rawTrending.heading ?? DEFAULT_CMS_CONTENT.hero.trendingSection.heading,
+      linkText: rawTrending.linkText ?? DEFAULT_CMS_CONTENT.hero.trendingSection.linkText,
+      productIds: Array.isArray(rawTrending.productIds) ? rawTrending.productIds : DEFAULT_CMS_CONTENT.hero.trendingSection.productIds,
+    },
+    categoriesSection: {
+      heading: rawCatSection.heading ?? DEFAULT_CMS_CONTENT.hero.categoriesSection.heading,
+    },
+    shoppableSection: {
+      heading: rawShoppableSection.heading ?? DEFAULT_CMS_CONTENT.hero.shoppableSection.heading,
+    },
   };
 
   const rawGraphic = base.graphicBanner || base.graphic_banner || {};
@@ -130,6 +199,7 @@ export function mergeCmsWithDefaults(base = {}) {
   const rawLookbook = base.lookbookBanner || base.lookbook_banner || {};
   const lookbookBanner = {
     image: rawLookbook.image || DEFAULT_CMS_CONTENT.lookbookBanner.image,
+    kicker: rawLookbook.kicker ?? DEFAULT_CMS_CONTENT.lookbookBanner.kicker,
     headline: rawLookbook.headline || DEFAULT_CMS_CONTENT.lookbookBanner.headline,
     buttonText: rawLookbook.buttonText || DEFAULT_CMS_CONTENT.lookbookBanner.buttonText,
   };
@@ -139,6 +209,12 @@ export function mergeCmsWithDefaults(base = {}) {
     badge: rawTonto.badge || DEFAULT_CMS_CONTENT.tontoOwnMake.badge,
     headline: rawTonto.headline || DEFAULT_CMS_CONTENT.tontoOwnMake.headline,
     description: rawTonto.description ?? DEFAULT_CMS_CONTENT.tontoOwnMake.description,
+    studioHeading: rawTonto.studioHeading ?? DEFAULT_CMS_CONTENT.tontoOwnMake.studioHeading,
+    studioDescription: rawTonto.studioDescription ?? DEFAULT_CMS_CONTENT.tontoOwnMake.studioDescription,
+    studioLinkText: rawTonto.studioLinkText ?? DEFAULT_CMS_CONTENT.tontoOwnMake.studioLinkText,
+    featuredProductIds: Array.isArray(rawTonto.featuredProductIds) && rawTonto.featuredProductIds.length > 0
+      ? rawTonto.featuredProductIds
+      : DEFAULT_CMS_CONTENT.tontoOwnMake.featuredProductIds,
     card1Image: rawTonto.card1Image || DEFAULT_CMS_CONTENT.tontoOwnMake.card1Image,
     card1Tag: rawTonto.card1Tag ?? DEFAULT_CMS_CONTENT.tontoOwnMake.card1Tag,
     card1Title: rawTonto.card1Title ?? DEFAULT_CMS_CONTENT.tontoOwnMake.card1Title,
@@ -191,6 +267,7 @@ export function mergeCmsWithDefaults(base = {}) {
   };
 
   const rawOffer = base.offerModal || base.offer_modal || {};
+  const rawWaitlist = rawOffer.dropWaitlist || {};
   const offerModal = {
     image: rawOffer.image || DEFAULT_CMS_CONTENT.offerModal.image,
     tag: rawOffer.tag ?? DEFAULT_CMS_CONTENT.offerModal.tag,
@@ -202,6 +279,16 @@ export function mergeCmsWithDefaults(base = {}) {
     subtitle: rawOffer.subtitle ?? DEFAULT_CMS_CONTENT.offerModal.subtitle,
     buttonText: rawOffer.buttonText ?? DEFAULT_CMS_CONTENT.offerModal.buttonText,
     promoCode: rawOffer.promoCode ?? DEFAULT_CMS_CONTENT.offerModal.promoCode,
+    dropWaitlist: {
+      image: rawWaitlist.image || DEFAULT_CMS_CONTENT.offerModal.dropWaitlist.image,
+      caption: rawWaitlist.caption ?? DEFAULT_CMS_CONTENT.offerModal.dropWaitlist.caption,
+      kicker: rawWaitlist.kicker ?? DEFAULT_CMS_CONTENT.offerModal.dropWaitlist.kicker,
+      headline: rawWaitlist.headline ?? DEFAULT_CMS_CONTENT.offerModal.dropWaitlist.headline,
+      description: rawWaitlist.description ?? DEFAULT_CMS_CONTENT.offerModal.dropWaitlist.description,
+      dropName: rawWaitlist.dropName ?? DEFAULT_CMS_CONTENT.offerModal.dropWaitlist.dropName,
+      buttonText: rawWaitlist.buttonText ?? DEFAULT_CMS_CONTENT.offerModal.dropWaitlist.buttonText,
+      offerLinkText: rawWaitlist.offerLinkText ?? DEFAULT_CMS_CONTENT.offerModal.dropWaitlist.offerLinkText,
+    },
   };
 
   return {

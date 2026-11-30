@@ -35,7 +35,7 @@ export default function RegionModal({ isOpen, onClose, selectedRegion, onSelectR
         aria-hidden="true"
       />
       <div
-        className="relative w-full max-w-sm bg-white border border-[#E0E5E1] shadow-2xl z-10 p-6 rounded-xs text-left animate-scale-in"
+        className="editorial-dialog relative w-full max-w-sm border z-10 p-6 text-left animate-scale-in"
         role="dialog"
         aria-modal="true"
       >

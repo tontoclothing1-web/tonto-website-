@@ -1,5 +1,6 @@
 import React, { useState, useRef, memo } from 'react';
-import { Bookmark, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Bookmark, ChevronLeft, ChevronRight, Scan } from 'lucide-react';
+import './ProductCard.css';
 
 function ProductCard({
   product,
@@ -7,7 +8,6 @@ function ProductCard({
   onToggleSave,
   onQuickView,
   onOpenProduct,
-  showBrandSubtitle = false,
   priority = false
 }) {
   const images = (product.images && product.images.length > 0)
@@ -25,6 +25,8 @@ function ProductCard({
   const hasMovedRef = useRef(false);
 
   const hasAltImage = images.length > 1;
+  const isSoldOut = product.inStock === false || product.stock === 0;
+  const badge = product.badge || (product.isTrending ? 'Back in stock' : product.isNew ? 'New arrival' : '');
 
   const handleNextImage = (e) => {
     if (e) {
@@ -136,23 +138,19 @@ function ProductCard({
     ) {
       return;
     }
-    if (onOpenProduct) {
-      onOpenProduct(product);
-    } else if (onQuickView) {
-      onQuickView(product);
-    }
+    (onOpenProduct || onQuickView)?.(product);
   };
 
   return (
     <div
-      className="group relative flex flex-col cursor-pointer select-none text-left"
+      className="tonto-product-card group relative flex flex-col cursor-pointer select-none text-left"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
       onClick={handleCardClick}
     >
       {/* Image Container with precise streetwear aspect ratio */}
       <div
-        className="relative w-full aspect-[3/4.1] bg-[#F5F5F5] overflow-hidden select-none touch-pan-y"
+        className="tonto-product-card__image relative w-full overflow-hidden select-none touch-pan-y"
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
@@ -161,15 +159,12 @@ function ProductCard({
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
       >
-        {/* MNML Tag/Badge in Top-Left */}
-        {(product.inStock === false || product.stock === 0) ? (
-          <span className="absolute top-2 left-2 z-10 bg-black text-white text-[10px] px-2 py-0.5 uppercase tracking-wider font-bold pointer-events-none shadow-xs">
+        {isSoldOut ? (
+          <span className="tonto-product-card__badge tonto-product-card__badge--sold-out">
             SOLD OUT
           </span>
-        ) : (
-          <span className="absolute top-2 left-2 z-10 bg-white/95 text-[#111111] border border-[#E0E5E1] text-[10.5px] px-2 py-0.5 lowercase tracking-normal font-normal font-['Futura_PT_Book',sans-serif] pointer-events-none shadow-xs">
-            {product.badge || (product.isTrending ? 'back in stock' : (product.isNew ? 'new arrival' : 'sale'))}
-          </span>
+        ) : badge && (
+          <span className="tonto-product-card__badge">{badge}</span>
         )}
 
         {/* Sliding Carousel Track */}
@@ -211,7 +206,7 @@ function ProductCard({
             data-no-swipe="true"
             onClick={handlePrevImage}
             aria-label="Previous product image"
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/85 hover:bg-white text-[#111111] shadow-sm flex items-center justify-center transition-all duration-200 opacity-0 group-hover:opacity-100 hover:scale-105 active:scale-95 cursor-pointer focus:outline-none"
+            className="tonto-product-card__image-nav left-2"
           >
             <ChevronLeft size={16} strokeWidth={2.2} />
           </button>
@@ -224,7 +219,7 @@ function ProductCard({
             data-no-swipe="true"
             onClick={handleNextImage}
             aria-label="Next product image"
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/85 hover:bg-white text-[#111111] shadow-sm flex items-center justify-center transition-all duration-200 opacity-0 group-hover:opacity-100 hover:scale-105 active:scale-95 cursor-pointer focus:outline-none"
+            className="tonto-product-card__image-nav right-2"
           >
             <ChevronRight size={16} strokeWidth={2.2} />
           </button>
@@ -234,7 +229,7 @@ function ProductCard({
         {hasAltImage && (
           <div
             data-no-swipe="true"
-            className="absolute bottom-2 group-hover:bottom-12 left-0 right-0 z-15 flex items-center justify-center gap-1.5 pointer-events-none transition-all duration-200"
+            className="tonto-product-card__pagination"
           >
             {images.map((_, idx) => (
               <button
@@ -246,6 +241,7 @@ function ProductCard({
                   setCurrentIndex(idx);
                 }}
                 aria-label={`Go to slide ${idx + 1}`}
+                aria-current={idx === currentIndex ? 'true' : undefined}
                 className={`h-1 py-1.5 -my-1.5 rounded-full transition-all duration-200 pointer-events-auto cursor-pointer ${
                   idx === currentIndex
                     ? 'w-4 bg-[#003F25]'
@@ -265,12 +261,8 @@ function ProductCard({
             e.stopPropagation();
             onToggleSave(product);
           }}
-          className={`absolute top-2.5 right-2.5 z-20 p-2 rounded-sm transition-all duration-150 ease-out focus:outline-none focus:ring-1 focus:ring-[#003F25] cursor-pointer ${
-            isSaved
-              ? 'bg-[#003F25] text-white opacity-100 shadow-sm'
-              : 'text-[#003F25] bg-white/80 hover:bg-white opacity-85 hover:opacity-100'
-          }`}
-          aria-label={isSaved ? `Remove ${product.title} from saved` : `Save ${product.title}`}
+          className="tonto-product-card__save"
+          aria-pressed={isSaved}
         >
           <Bookmark
             size={16}
@@ -291,24 +283,16 @@ function ProductCard({
             e.stopPropagation();
             onQuickView(product);
           }}
-          className={`absolute bottom-0 left-0 right-0 z-20 ${
-            (product.inStock === false || product.stock === 0)
-              ? 'bg-black/90 text-white hover:bg-black'
-              : 'bg-[#003F25] text-white hover:bg-[#002e1b]'
-          } py-2.5 px-4 flex items-center justify-between transition-transform duration-300 ease-out cursor-pointer ${
-            isHovered ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0 pointer-events-none'
-          }`}
+          className="tonto-product-card__quick"
         >
-          <span className="text-[11.5px] font-semibold tracking-wider uppercase">
-            {(product.inStock === false || product.stock === 0) ? 'SOLD OUT • DETAILS' : 'QUICK VIEW'}
-          </span>
-          <ArrowUpRight size={14} strokeWidth={2} />
+          <span>Quick view</span>
+          <Scan size={14} aria-hidden="true" />
         </button>
       </div>
 
       {/* Swatches Thumbnail Row */}
       {hasAltImage && (
-        <div className="flex items-center gap-1 mt-2 mb-1" data-no-swipe="true">
+        <div className="tonto-product-card__swatches" data-no-swipe="true">
           {images.slice(0, 4).map((img, i) => {
             const isCurrent = i === currentIndex;
             return (
@@ -321,10 +305,9 @@ function ProductCard({
                   e.stopPropagation();
                   setCurrentIndex(i);
                 }}
-                className={`w-[21px] h-[25px] bg-[#F5F5F5] overflow-hidden border transition-all cursor-pointer ${
-                  isCurrent ? 'border-black ring-[0.5px] ring-black' : 'border-[#E5E7EB] hover:border-gray-500'
-                }`}
-                title={`View variant ${i + 1}`}
+                className="tonto-product-card__swatch"
+                aria-pressed={isCurrent}
+                aria-label={`View ${product.title} photo ${i + 1}`}
               >
                 <img
                   src={img}
@@ -358,17 +341,20 @@ function ProductCard({
       {/* Product Metadata underneath card */}
       <div className={`${hasAltImage ? 'pt-1' : 'pt-2'} pb-1 flex flex-col font-['Futura_PT_Book',sans-serif]`}>
         {/* Title */}
-        <h3 className="text-[12px] sm:text-[12.5px] font-normal tracking-[0.035em] text-[#000000] uppercase truncate group-hover:text-black transition-colors leading-[1.25]">
-          {product.title}
+        <h3 className="tonto-product-card__title">
+          <button type="button" onClick={(event) => {
+            event.stopPropagation();
+            (onOpenProduct || onQuickView)?.(product);
+          }}>
+            {product.title}
+          </button>
         </h3>
 
         {/* Color / Variant Subtitle */}
-        <p className="text-[11px] sm:text-[11.5px] text-[#767676] font-normal lowercase tracking-normal mt-[2px] leading-tight font-['Futura_PT_Book',sans-serif]">
-          {product.colour || 'vintage black'}
-        </p>
+        {product.colour && <p className="tonto-product-card__colour">{product.colour}</p>}
 
         {/* Price */}
-        <p className="text-[11px] sm:text-[11.5px] font-normal text-[#000000] mt-[3px] tracking-[0.02em] leading-tight">
+        <p className="tonto-product-card__price">
           {product.price}
         </p>
       </div>

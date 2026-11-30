@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react';
 import { lockScroll, unlockScroll } from '../lib/scrollLock';
-import { X, Lock, ArrowUpRight, Bookmark, RefreshCw, AlertCircle } from 'lucide-react';
+import { X, Lock, Bookmark, RefreshCw, AlertCircle } from 'lucide-react';
 import { BRAND_INFO } from '../data/products';
 import { submitWaitlist, mirror } from '../lib/capture';
+import './StoreFlow.css';
 
 export default function AccountModal({ isOpen, onClose, onOpenSaved, onNavigateAccount }) {
   const [emailOrPhone, setEmailOrPhone] = React.useState('');
@@ -83,35 +84,35 @@ export default function AccountModal({ isOpen, onClose, onOpenSaved, onNavigateA
         aria-hidden="true"
       />
       <div
-        className="relative w-full max-w-md bg-white border border-[#E0E5E1] shadow-2xl z-10 p-6 sm:p-8 rounded-xs text-left animate-scale-in"
+        className="store-flow-panel relative w-full max-w-lg shadow-2xl z-10 p-6 sm:p-8 text-left animate-scale-in"
         role="dialog"
+        aria-modal="true"
+        aria-labelledby="account-dialog-title"
       >
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-2 text-[#003F25] hover:opacity-70 transition-opacity rounded-full focus:outline-none cursor-pointer"
+          aria-label="Close account dialog"
         >
           <X size={18} strokeWidth={2} />
         </button>
 
-        <div className="w-10 h-10 rounded-full bg-[#F3F4F6] text-[#003F25] flex items-center justify-center mb-4">
+        <div className="w-10 h-10 bg-[var(--tonto-paper)] text-[#17231b] flex items-center justify-center mb-5">
           <Lock size={18} />
         </div>
 
-        <h2 className="text-xl font-extrabold text-[#003F25] uppercase tracking-tight mb-2">
-          Customer Account & Drops
+        <h2 id="account-dialog-title" className="store-flow-panel__title font-extrabold mb-3">
+          Account & drops
         </h2>
 
-        <p className="text-[13px] text-[#4B5563] leading-relaxed mb-5">
-          Manage order hold reservations, set top and denim waist sizing preferences, and receive Coimbatore showroom drop alerts.
+        <p className="text-base text-[#535e52] leading-snug mb-5">
+          Track order holds, save your measurements, and sign up for showroom drop alerts.
         </p>
 
         {/* Drop Notification Signup Form */}
-        <div className="p-4 bg-[#F9FAF9] border border-[#E0E5E1] rounded-xs mb-5">
-          <p className="text-[12px] text-[#003F25] font-bold uppercase tracking-wider mb-1">
+        <div className="store-flow__form p-4 bg-[#ffffff] border border-[var(--tonto-rule)] mb-5">
+          <p className="text-sm text-[#17231b] font-bold uppercase tracking-wide mb-2">
             Get Coimbatore Drop Alerts
-          </p>
-          <p className="text-[11px] text-[#79867D] mb-3">
-            Be first to know when new vintage surplus and denim pieces arrive.
           </p>
           {subscribed ? (
             <div className="p-2.5 bg-[#F0FDF4] border border-[#BBF7D0] text-[#166534] text-[12px] rounded-xs font-semibold">
@@ -129,7 +130,8 @@ export default function AccountModal({ isOpen, onClose, onOpenSaved, onNavigateA
                     if (subscribeError) setSubscribeError('');
                   }}
                   placeholder="Email or phone number"
-                  className="flex-1 px-3 py-2 text-[12px] border border-gray-300 focus:border-[#003F25] focus:outline-none rounded-xs"
+                  aria-label="Email or phone number"
+                  className="min-w-0 flex-1 px-3 py-2 border border-[var(--tonto-rule)] focus:border-[#142b21]"
                 />
                 <button
                   type="submit"
@@ -157,10 +159,9 @@ export default function AccountModal({ isOpen, onClose, onOpenSaved, onNavigateA
                 onClose();
                 onNavigateAccount();
               }}
-              className="w-full py-3.5 bg-[#003F25] hover:bg-[#002e1b] text-white text-[12px] font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="store-flow__primary w-full py-3.5 font-bold tracking-wide uppercase transition-colors cursor-pointer"
             >
-              <span>Open Full Account Portal</span>
-              <ArrowUpRight size={15} />
+              Open my account
             </button>
           )}
 

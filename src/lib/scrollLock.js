@@ -33,7 +33,7 @@ export function unlockScroll() {
       document.body.style.right = '';
       document.body.style.width = '';
       document.body.style.overflow = '';
-      window.scrollTo(0, savedScrollY);
+      window.scrollTo({ left: 0, top: savedScrollY, behavior: 'instant' });
     }
   }
 }

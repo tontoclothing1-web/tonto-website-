@@ -1,19 +1,26 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, X, ArrowUpRight } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
+import './StoreFlow.css';
 
 export default function SearchDialog({ isOpen, onClose, onQuickView, onOpenProduct, products = PRODUCTS }) {
   const [query, setQuery] = useState('');
   const inputRef = useRef(null);
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+    if (!isOpen) {
       setQuery('');
+      return;
     }
+
+    const previousOverflow = document.body.style.overflow;
+    const focusTimer = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 50);
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      clearTimeout(focusTimer);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -56,76 +63,72 @@ export default function SearchDialog({ isOpen, onClose, onQuickView, onOpenProdu
       />
 
       {/* Search Modal */}
-      <div className="relative w-full max-w-xl bg-white border border-[#E0E5E1] shadow-2xl z-10 p-6 rounded-xs text-left animate-scale-in">
-        
-        {/* Search Input Bar */}
-        <div className="relative flex items-center border-b border-[#003F25] pb-3">
-          <Search size={20} className="text-[#003F25] mr-3" strokeWidth={2} />
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search denim, tees, trousers, shirts..."
-            className="w-full text-base sm:text-lg font-medium text-[#003F25] placeholder:text-gray-400 focus:outline-none bg-transparent"
-          />
-          {query ? (
-            <button onClick={() => setQuery('')} className="p-1 text-gray-400 hover:text-black">
-              <X size={16} />
-            </button>
-          ) : (
-            <button onClick={onClose} className="p-1 text-gray-400 hover:text-black">
-              <X size={18} />
-            </button>
-          )}
+      <div className="store-flow-panel relative w-full max-w-2xl shadow-2xl z-10 text-left animate-scale-in" role="dialog" aria-modal="true" aria-labelledby="catalog-search-title">
+        <div className="store-flow-panel__header flex items-center justify-between">
+          <h2 id="catalog-search-title" className="font-extrabold">Search the archive</h2>
+          <button type="button" aria-label="Close search" onClick={onClose}>
+            <X size={20} />
+          </button>
         </div>
 
-        {/* Results List */}
-        <div className="mt-6 max-h-[60vh] overflow-y-auto space-y-3">
-          <p className="text-[11px] font-bold text-[#79867D] uppercase tracking-wider mb-2">
-            {query.trim() ? `Search Results (${results.length})` : 'Popular Searches'}
-          </p>
+        <div className="p-4 sm:p-6">
+          <div className="store-flow-panel__search flex items-center gap-3">
+            <Search size={20} className="shrink-0" strokeWidth={1.7} aria-hidden="true" />
+            <input
+              ref={inputRef}
+              type="search"
+              aria-label="Search catalog"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Denim, tees, shirts…"
+              className="w-full min-w-0 py-2 font-medium text-[#17231b] placeholder:text-[#535e52] bg-transparent"
+            />
+          </div>
 
-          {results.length > 0 ? (
-            results.map((p) => (
-              <div
-                key={p.id}
-                onClick={() => {
-                  onClose();
-                  if (onOpenProduct) {
-                    onOpenProduct(p);
-                  } else {
-                    onQuickView(p);
-                  }
-                }}
-                className="flex items-center gap-3.5 p-2.5 hover:bg-gray-50 rounded-xs cursor-pointer group transition-colors"
-              >
-                <img
-                  src={p.images?.[0]}
-                  alt={p.title}
-                  className="w-12 h-14 object-cover bg-gray-100 rounded-xs flex-shrink-0"
-                />
-                <div className="flex-1 overflow-hidden">
-                  <h4 className="text-[13px] font-bold text-[#003F25] uppercase group-hover:underline truncate">
-                    {p.title}
-                  </h4>
-                  <p className="text-[11px] text-[#79867D] capitalize">
-                    {p.colour} • {p.fit}
-                  </p>
-                </div>
-                <div className="text-right flex items-center gap-2">
-                  <span className="text-[12px] font-medium text-[#003F25]">
-                    {p.price}
+          {/* Results List */}
+          <div className="mt-4 max-h-[58svh] overscroll-contain overflow-y-auto">
+            <p aria-live="polite" className="text-sm font-bold text-[#535e52] uppercase tracking-wide mb-2">
+              {query.trim() ? `${results.length} ${results.length === 1 ? 'result' : 'results'}` : 'Suggested pieces'}
+            </p>
+
+            {results.length > 0 ? (
+              results.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    if (onOpenProduct) {
+                      onOpenProduct(p);
+                    } else {
+                      onQuickView(p);
+                    }
+                  }}
+                  className="store-flow-panel__row w-full flex items-center gap-3 p-2.5 text-left cursor-pointer group transition-colors"
+                >
+                  <img
+                    src={p.images?.[0]}
+                    alt=""
+                    className="w-13 h-16 object-cover bg-[var(--tonto-wash)] shrink-0"
+                  />
+                  <span className="flex-1 min-w-0">
+                    <span className="block text-[15px] leading-tight font-bold text-[#17231b] group-hover:underline">
+                      {p.title}
+                    </span>
+                    <span className="block text-sm leading-tight text-[#535e52] capitalize mt-1">
+                      {p.colour} • {p.fit}
+                    </span>
+                    <span className="block sm:hidden text-sm mt-1 font-medium text-[#17231b]">{p.price}</span>
                   </span>
-                  <ArrowUpRight size={14} className="text-[#79867D] group-hover:text-[#003F25] transition-colors" />
-                </div>
+                  <span className="hidden sm:block text-sm font-medium text-[#17231b] text-right">{p.price}</span>
+                </button>
+              ))
+            ) : (
+              <div className="py-10 text-center text-[#535e52] text-base">
+                No pieces match "{query}". Try searching "denim", "oversized", or "shirt".
               </div>
-            ))
-          ) : (
-            <div className="py-12 text-center text-[#79867D] text-[13px]">
-              No pieces match "{query}". Try searching "denim", "oversized", or "shirt".
-            </div>
-          )}
+            )}
+          </div>
         </div>
 
       </div>

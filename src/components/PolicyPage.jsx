@@ -18,7 +18,7 @@ export default function PolicyPage({
   ];
 
   return (
-    <div className="w-full bg-white text-[#111827] pb-24">
+    <div className="editorial-page w-full pb-24">
       
       {/* Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="max-w-[1600px] mx-auto px-5 sm:px-8 py-4 text-[12px] text-[#79867D] flex items-center justify-between border-b border-[#E0E5E1]">
@@ -49,29 +49,26 @@ export default function PolicyPage({
         </button>
       </nav>
 
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-10">
-        
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-[#003F25] uppercase tracking-tight mb-2">
-          Client Care & Brand Standards
-        </h1>
-        <p className="text-[13px] text-[#79867D] mb-8">
-          Verified guidelines for TONTO Clothing. Coimbatore, Tamil Nadu, India.
-        </p>
+      <div className="editorial-masthead editorial-masthead--forest">
+        <div className="editorial-masthead__content">
+          <h1 className="editorial-title editorial-title--medium">Client care</h1>
+          <p className="editorial-lead">Shipping, returns, garment measurements, and store policies.</p>
+        </div>
+      </div>
 
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-10">
         {/* Tab Navigation */}
-        <div className="flex border-b border-[#E0E5E1] overflow-x-auto no-scrollbar gap-2 sm:gap-6 mb-8">
+        <div className="editorial-policy-tabs flex flex-wrap gap-2 mb-7">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isSel = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
+                type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`pb-3 text-[12px] sm:text-[13px] font-bold uppercase tracking-wider transition-colors flex items-center gap-2 whitespace-nowrap cursor-pointer ${
-                  isSel
-                    ? 'border-b-2 border-[#003F25] text-[#003F25]'
-                    : 'text-[#79867D] hover:text-[#003F25]'
-                }`}
+                aria-pressed={isSel}
+                className="transition-colors flex items-center gap-2 cursor-pointer hover:border-[#142b21]"
               >
                 <Icon size={15} />
                 <span>{tab.label}</span>
@@ -81,7 +78,7 @@ export default function PolicyPage({
         </div>
 
         {/* Content Box */}
-        <div className="border border-[#E0E5E1] p-6 sm:p-10 bg-white text-left leading-relaxed text-[#374151] text-[13px] space-y-6">
+        <div className="editorial-policy-body space-y-6">
           
           {/* TAB: SHIPPING */}
           {activeTab === 'shipping' && (

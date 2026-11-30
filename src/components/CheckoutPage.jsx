@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import UPIPaymentModal from './UPIPaymentModal';
 import { Smartphone } from 'lucide-react';
-import { ArrowLeft, Check, AlertCircle, ShoppingBag, ShieldCheck, MapPin, Send, Copy, ArrowRight, RefreshCw, WifiOff } from 'lucide-react';
+import { ArrowLeft, Check, AlertCircle, ShoppingBag, ShieldCheck, MapPin, Send, Copy, RefreshCw, WifiOff } from 'lucide-react';
 import { BRAND_INFO } from '../data/products';
 import { placeOrder, newClientRequestId, validatePromoCode, mirror, mirrorMerge, readList } from '../lib/capture';
 import { PROMO_REASONS, fromApiOrder } from '../lib/orderView';
+import './StoreFlow.css';
 
 /**
  * Mirror into the keys AdminDashboard reads. Stock + promo counters are only
@@ -83,6 +84,7 @@ export default function CheckoutPage({
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
   const [simulateError, setSimulateError] = useState(false);
   const [copiedOrder, setCopiedOrder] = useState(false);
+  const showroomAddress = storeSettings?.storeLocation || storeSettings?.studioLocation || BRAND_INFO.location;
 
   // Promo Code State
   const [promoInput, setPromoInput] = useState('');
@@ -427,10 +429,10 @@ export default function CheckoutPage({
   };
 
   return (
-    <div className="w-full bg-white text-[#111827] pb-32 lg:pb-24">
+    <div className="store-flow w-full pb-32 lg:pb-24">
       
       {/* Breadcrumb Navigation */}
-      <div className="max-w-[1600px] mx-auto px-5 sm:px-8 py-4 text-[12px] text-[#79867D] flex items-center justify-between border-b border-[#E0E5E1]">
+      <div className="store-flow__breadcrumbs max-w-[1600px] mx-auto px-5 sm:px-8 py-4 text-[#535e52] flex items-center justify-between border-b border-[var(--tonto-rule)]">
         <div className="flex items-center gap-1.5">
           <button
             onClick={onNavigateHome}
@@ -451,7 +453,7 @@ export default function CheckoutPage({
         </div>
 
         {/* Development State Switcher */}
-        <div className="hidden sm:flex items-center gap-2 text-[11px] text-[#79867D] bg-gray-50 border border-gray-200 px-2.5 py-1 rounded">
+        {import.meta.env.DEV && <div className="hidden sm:flex items-center gap-2 text-[12px] text-[#535e52] bg-[#ffffff] border border-[var(--tonto-rule)] px-2.5 py-1">
           <span className="font-semibold text-gray-500 uppercase">Dev Test Mode:</span>
           <label className="flex items-center gap-1 cursor-pointer">
             <input
@@ -462,27 +464,19 @@ export default function CheckoutPage({
             />
             <span className={simulateError ? 'text-red-600 font-bold' : ''}>Simulate Failure</span>
           </label>
-        </div>
+        </div>}
       </div>
 
       <div className="max-w-[1400px] mx-auto px-3.5 sm:px-8 pt-6 sm:pt-10">
-        
-        {/* Progress Stepper */}
-        <div className="max-w-xl mx-auto mb-10">
-          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#79867D]">
-            <span className={step === 'details' ? 'text-[#003F25] font-extrabold pb-1 border-b-2 border-[#003F25]' : step !== 'details' ? 'text-[#003F25]' : ''}>
-              1. Information
-            </span>
-            <span className="text-gray-300">———</span>
-            <span className={step === 'review' ? 'text-[#003F25] font-extrabold pb-1 border-b-2 border-[#003F25]' : step === 'pending' || step === 'success' ? 'text-[#003F25]' : ''}>
-              2. Review
-            </span>
-            <span className="text-gray-300">———</span>
-            <span className={step === 'success' ? 'text-[#003F25] font-extrabold pb-1 border-b-2 border-[#003F25]' : ''}>
-              3. Confirmation
-            </span>
-          </div>
+        <div className="store-flow__masthead">
+          <h1>Checkout</h1>
+          <p>Choose delivery or collect your pieces from the Coimbatore showroom.</p>
         </div>
+        <ol className="store-flow__steps max-w-xl mb-8" aria-label="Checkout progress">
+          <li aria-current={step === 'details' ? 'step' : undefined}>1. Details</li>
+          <li aria-current={step === 'review' || step === 'pending' ? 'step' : undefined}>2. Review</li>
+          <li aria-current={step === 'success' ? 'step' : undefined}>3. Confirmation</li>
+        </ol>
 
         {/* PENDING VIEW */}
         {step === 'pending' && (
@@ -537,9 +531,9 @@ export default function CheckoutPage({
 
             <div className="text-center pb-6 border-b border-[#E0E5E1] mb-6">
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#003F25]">ORDER HOLD CONFIRMED</span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#003F25] uppercase tracking-tight mt-1 mb-2">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#003F25] uppercase tracking-tight mt-1 mb-2">
                 Thank You, {confirmedOrder.customer.firstName}
-              </h1>
+              </h2>
               <p className="text-[13px] text-[#4B5563]">
                 Your order hold reference is <strong className="text-[#003F25] font-mono">#{confirmedOrder.orderId}</strong>.
               </p>
@@ -661,7 +655,7 @@ export default function CheckoutPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             
             {/* Left Column: Form or Review */}
-            <div className="lg:col-span-7">
+            <div className="store-flow__form lg:col-span-7">
               {step === 'details' ? (
                 <form onSubmit={handleProceedToReview} className="space-y-8">
                   
@@ -730,40 +724,36 @@ export default function CheckoutPage({
                     <h2 className="text-[13px] font-extrabold text-[#003F25] uppercase tracking-wider pb-2 border-b border-[#E0E5E1] mb-4">
                       Delivery Method
                     </h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Delivery method">
+                      <button
+                        type="button"
+                        aria-pressed={deliveryMethod === 'shipping'}
                         onClick={() => setDeliveryMethod('shipping')}
-                        className={`p-4 border cursor-pointer transition-all ${
-                          deliveryMethod === 'shipping'
-                            ? 'border-[#003F25] bg-[#F9FAF9] ring-1 ring-[#003F25]'
-                            : 'border-gray-200 hover:border-gray-400'
-                        }`}
+                        className="store-flow__choice p-4 cursor-pointer transition-colors"
                       >
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-[13px] font-bold text-[#003F25]">Standard Courier</span>
-                          <span className="text-[11px] font-semibold text-[#003F25]">Across India</span>
-                        </div>
-                        <p className="text-[12px] text-[#79867D]">
+                        <span className="flex items-center justify-between gap-2 mb-1">
+                          <strong>Standard Courier</strong>
+                          <span className="text-sm font-semibold shrink-0">Across India</span>
+                        </span>
+                        <span className="block text-sm text-[#535e52]">
                           Dispatched from Coimbatore with tracking details provided on WhatsApp.
-                        </p>
-                      </div>
+                        </span>
+                      </button>
 
-                      <div
+                      <button
+                        type="button"
+                        aria-pressed={deliveryMethod === 'showroom'}
                         onClick={() => setDeliveryMethod('showroom')}
-                        className={`p-4 border cursor-pointer transition-all ${
-                          deliveryMethod === 'showroom'
-                            ? 'border-[#003F25] bg-[#F9FAF9] ring-1 ring-[#003F25]'
-                            : 'border-gray-200 hover:border-gray-400'
-                        }`}
+                        className="store-flow__choice p-4 cursor-pointer transition-colors"
                       >
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-[13px] font-bold text-[#003F25]">Coimbatore Showroom Pickup</span>
-                          <span className="text-[11px] font-semibold text-[#128C7E]">Free</span>
-                        </div>
-                        <p className="text-[12px] text-[#79867D]">
-                          Cross Cut Road, Gandhipuram. Try on piece and collect in person.
-                        </p>
-                      </div>
+                        <span className="flex items-center justify-between gap-2 mb-1">
+                          <strong>Coimbatore Showroom Pickup</strong>
+                          <span className="text-sm font-semibold shrink-0">Free</span>
+                        </span>
+                        <span className="block text-sm text-[#535e52]">
+                          {showroomAddress}
+                        </span>
+                      </button>
                     </div>
                   </div>
 
@@ -856,10 +846,9 @@ export default function CheckoutPage({
 
                   <button
                     type="submit"
-                    className="w-full py-4 bg-[#003F25] hover:bg-[#002e1b] text-white text-[13px] font-bold tracking-wider uppercase transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-sm"
+                    className="store-flow__primary w-full px-4 py-4 font-bold tracking-wide uppercase transition-colors cursor-pointer flex items-center justify-center gap-2"
                   >
                     <span>Continue to Order Review</span>
-                    <ArrowRight size={16} />
                   </button>
 
                 </form>
@@ -891,7 +880,7 @@ export default function CheckoutPage({
                         {deliveryMethod === 'shipping' ? (
                           <p className="text-[#4B5563] text-[12px]">{formData.address}, {formData.city}, {formData.state} - {formData.postalCode}</p>
                         ) : (
-                          <p className="text-[#4B5563] text-[12px]">Cross Cut Road, Gandhipuram, Coimbatore, Tamil Nadu</p>
+                          <p className="text-[#4B5563] text-sm">{showroomAddress}</p>
                         )}
                       </div>
                       <button onClick={() => setStep('details')} className="text-[11px] text-[#003F25] underline self-start cursor-pointer">
@@ -912,51 +901,36 @@ export default function CheckoutPage({
                     <h3 className="text-[12px] font-extrabold text-[#003F25] uppercase tracking-wider">
                       Select Payment Mode
                     </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                      <div
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="group" aria-label="Payment method">
+                      <button
+                        type="button"
+                        aria-pressed={paymentMethod === 'upi'}
                         onClick={() => setPaymentMethod('upi')}
-                        className={`p-3 border rounded-xs cursor-pointer transition-all ${
-                          paymentMethod === 'upi'
-                            ? 'border-[#003F25] bg-[#F9FAF9] ring-1 ring-[#003F25]'
-                            : 'border-gray-200 hover:border-gray-400'
-                        }`}
+                        className="store-flow__choice p-3 cursor-pointer transition-colors"
                       >
-                        <div className="flex items-center gap-1.5 mb-0.5">
-                          <span className="w-2 h-2 rounded-full bg-[#003F25]" />
-                          <strong className="text-[12px] text-[#003F25] uppercase">UPI Instant</strong>
-                        </div>
-                        <p className="text-[11px] text-[#79867D]">GPay, PhonePe, Paytm, QR</p>
-                      </div>
+                        <strong className="block mb-1">UPI Instant</strong>
+                        <span className="block text-sm text-[#535e52]">GPay, PhonePe, Paytm, QR</span>
+                      </button>
 
-                      <div
+                      <button
+                        type="button"
+                        aria-pressed={paymentMethod === 'whatsapp'}
                         onClick={() => setPaymentMethod('whatsapp')}
-                        className={`p-3 border rounded-xs cursor-pointer transition-all ${
-                          paymentMethod === 'whatsapp'
-                            ? 'border-[#003F25] bg-[#F9FAF9] ring-1 ring-[#003F25]'
-                            : 'border-gray-200 hover:border-gray-400'
-                        }`}
+                        className="store-flow__choice p-3 cursor-pointer transition-colors"
                       >
-                        <div className="flex items-center gap-1.5 mb-0.5">
-                          <span className="w-2 h-2 rounded-full bg-[#128C7E]" />
-                          <strong className="text-[12px] text-[#003F25] uppercase">WhatsApp Concierge</strong>
-                        </div>
-                        <p className="text-[11px] text-[#79867D]">Manual Invoice & Support</p>
-                      </div>
+                        <strong className="block mb-1">WhatsApp Concierge</strong>
+                        <span className="block text-sm text-[#535e52]">Manual invoice and support</span>
+                      </button>
 
-                      <div
+                      <button
+                        type="button"
+                        aria-pressed={paymentMethod === 'cod'}
                         onClick={() => setPaymentMethod('cod')}
-                        className={`p-3 border rounded-xs cursor-pointer transition-all ${
-                          paymentMethod === 'cod'
-                            ? 'border-[#003F25] bg-[#F9FAF9] ring-1 ring-[#003F25]'
-                            : 'border-gray-200 hover:border-gray-400'
-                        }`}
+                        className="store-flow__choice p-3 cursor-pointer transition-colors"
                       >
-                        <div className="flex items-center gap-1.5 mb-0.5">
-                          <span className="w-2 h-2 rounded-full bg-gray-600" />
-                          <strong className="text-[12px] text-[#003F25] uppercase">Showroom Pickup</strong>
-                        </div>
-                        <p className="text-[11px] text-[#79867D]">Pay at Coimbatore store</p>
-                      </div>
+                        <strong className="block mb-1">Showroom Pickup</strong>
+                        <span className="block text-sm text-[#535e52]">Pay at the Coimbatore store</span>
+                      </button>
                     </div>
                   </div>
 
@@ -985,7 +959,7 @@ export default function CheckoutPage({
                         }
                       }}
                       disabled={isPlacingOrder}
-                      className="flex-1 py-4 bg-[#003F25] hover:bg-[#002e1b] text-white text-[13px] font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-sm disabled:opacity-60 disabled:cursor-wait"
+                      className="store-flow__primary flex-1 px-3 py-4 font-bold uppercase tracking-wide transition-colors cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-wait"
                     >
                       <Check size={16} />
                       <span>{isPlacingOrder ? 'Reserving Pieces…' : (paymentMethod === 'upi' && unpricedCount === 0 && grandTotal > 0 ? 'Proceed to UPI Payment' : 'Confirm & Reserve Piece(s) Hold')}</span>
@@ -997,8 +971,8 @@ export default function CheckoutPage({
 
             {/* Right Column: Order Summary (5 cols) */}
             <div className="lg:col-span-5">
-              <div className="border border-[#E0E5E1] p-6 bg-white sticky top-24">
-                <h3 className="text-[13px] font-extrabold tracking-wider text-[#003F25] uppercase pb-3 border-b border-[#E0E5E1] mb-4">
+              <div className="store-flow__summary store-flow__form p-6 lg:sticky lg:top-[calc(var(--site-header-height,106px)+1rem)]">
+                <h3 className="store-flow__summary-heading">
                   Order Summary ({totalQuantity} Pieces)
                 </h3>
 

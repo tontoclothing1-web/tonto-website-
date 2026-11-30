@@ -1,7 +1,8 @@
 import React from 'react';
-import { ArrowLeft, Bookmark, ShoppingBag, ArrowUpRight, Trash2 } from 'lucide-react';
+import { ArrowLeft, Bookmark, ShoppingBag, Trash2 } from 'lucide-react';
 import ProductCard from './ProductCard';
 import { PRODUCTS } from '../data/products';
+import './StoreFlow.css';
 
 export default function SavedItemsPage({
   products,
@@ -36,10 +37,10 @@ export default function SavedItemsPage({
   };
 
   return (
-    <div className="w-full bg-white text-[#111827] pb-24">
+    <div className="store-flow w-full pb-24">
       
       {/* Breadcrumb Navigation */}
-      <div className="max-w-[1600px] mx-auto px-5 sm:px-8 py-4 text-[12px] text-[#79867D] flex items-center justify-between border-b border-[#E0E5E1]">
+      <div className="store-flow__breadcrumbs max-w-[1600px] mx-auto px-5 sm:px-8 py-4 text-[#535e52] flex items-center justify-between border-b border-[var(--tonto-rule)]">
         <div className="flex items-center gap-1.5">
           <button
             onClick={onNavigateHome}
@@ -63,26 +64,15 @@ export default function SavedItemsPage({
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8 pt-10">
         
         {/* Header Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-6 border-b border-[#E0E5E1] gap-4 mb-8">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#003F25] uppercase tracking-tight">
-              Saved Pieces ({savedProducts.length})
-            </h1>
-            <p className="text-[13px] text-[#79867D] mt-1">
-              Your personal archive shortlist saved across visits.
-            </p>
-          </div>
-
+        <div className="store-flow__masthead">
+          <h1>Saved pieces <span className="store-flow__count">{savedProducts.length}</span></h1>
           {savedProducts.length > 0 && (
-            <div className="flex items-center gap-3">
-              <button
-                onClick={handleEnquireAll}
-                className="px-5 py-2.5 bg-[#003F25] hover:bg-[#002e1b] text-white text-[12px] font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs"
-              >
-                <span>Enquire About All {savedProducts.length} Pieces</span>
-                <ArrowUpRight size={14} />
-              </button>
-            </div>
+            <button
+              onClick={handleEnquireAll}
+              className="store-flow__primary justify-self-start px-5 py-2.5 font-bold uppercase tracking-wide transition-colors cursor-pointer"
+            >
+              Enquire about {savedProducts.length === 1 ? 'this piece' : `all ${savedProducts.length} pieces`}
+            </button>
           )}
         </div>
 
@@ -121,19 +111,19 @@ export default function SavedItemsPage({
             ))}
           </div>
         ) : (
-          <div className="py-24 text-center max-w-md mx-auto">
-            <Bookmark size={44} className="mx-auto text-gray-300 mb-4" strokeWidth={1.5} />
-            <h2 className="text-xl font-extrabold text-[#003F25] uppercase tracking-tight mb-2">
-              {savedIds.length > 0 ? 'Saved Pieces Are Gone' : 'Your Shortlist is Empty'}
+          <div className="store-flow__empty">
+            <Bookmark size={32} strokeWidth={1.5} />
+            <h2 className="font-extrabold">
+              {savedIds.length > 0 ? 'Saved pieces are unavailable' : 'Your shortlist is empty'}
             </h2>
-            <p className="text-[13px] text-[#79867D] mb-8">
+            <p>
               {savedIds.length > 0
                 ? `${savedIds.length} ${savedIds.length === 1 ? 'piece is' : 'pieces are'} on your list but no longer in the collection. Remove ${savedIds.length === 1 ? 'it' : 'them'} and the shortlist is clean again.`
-                : 'Click the bookmark icon on any piece to save it to your wishlist for quick comparison or collective enquiry.'}
+                : 'Use the bookmark on any piece to save it here.'}
             </p>
             <button
               onClick={onNavigateCollection}
-              className="px-8 py-3.5 bg-[#003F25] text-white text-[12px] font-bold uppercase tracking-wider hover:bg-[#002e1b] transition-colors cursor-pointer"
+              className="store-flow__primary mt-2 px-6 py-3.5 font-bold uppercase tracking-wide transition-colors cursor-pointer"
             >
               Explore Collection
             </button>

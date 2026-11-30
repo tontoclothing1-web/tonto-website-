@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Header from './components/Header';
-import HeroBanner from './components/HeroBanner';
+import HeroStory from './components/HeroStory';
+import './components/EditorialPages.css';
 import TrendingStyles from './components/TrendingStyles';
 import GraphicBanner from './components/GraphicBanner';
 import CategoryCarousel from './components/CategoryCarousel';
@@ -686,7 +687,7 @@ export default function App() {
   const totalBagCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-white text-[#111827] flex flex-col font-sans selection:bg-[#003F25] selection:text-white relative">
+    <div className="tonto-storefront min-h-screen flex flex-col font-sans selection:bg-[var(--tonto-forest)] selection:text-white relative">
       <SEO
         view={activeView}
         category={collectionCategory}
@@ -725,9 +726,19 @@ export default function App() {
         {activeView === 'home' && (
           <>
             {/* Section 2: Full-width campaign hero */}
-            <HeroBanner
+            <HeroStory
               heroMedia={cmsContent?.hero}
-              onShopNow={() => handleNavigate('collection', 'All')}
+              storyMedia={cmsContent?.hero?.story}
+              onShopNow={() => handleNavigate('new-arrivals')}
+              featuredProduct={(() => {
+                const targetId = cmsContent?.hero?.story?.productId;
+                if (targetId === '__none__') return null;
+                if (targetId) {
+                  return products.find((product) => product.id === targetId || product.slug === targetId) || null;
+                }
+                return products.find((product) => product.slug === 'tonto-studios-waffle-black' || product.id === 'tonto-studios-waffle-black') || null;
+              })()}
+              onOpenProduct={handleOpenProduct}
             />
 
             {/* Section 3: Trending Styles (5 products desktop row) */}
@@ -738,18 +749,18 @@ export default function App() {
               onQuickView={(p) => setQuickViewProduct(p)}
               onOpenProduct={handleOpenProduct}
               onShopAll={() => handleNavigate('collection', 'All')}
+              sectionMedia={cmsContent?.hero?.trendingSection}
             />
 
-            {/* Section 4: Second full-width graphic-tee campaign banner */}
+            <CategoryCarousel
+              customCategories={cmsContent?.categoryCarousel?.length ? cmsContent.categoryCarousel : cmsContent?.categories}
+              sectionHeading={cmsContent?.hero?.categoriesSection?.heading}
+              onSelectCategory={(cat) => handleNavigate('collection', cat)}
+            />
+
             <GraphicBanner
               graphicMedia={cmsContent?.graphicBanner}
               onShopGraphic={() => handleNavigate('collection', 'Tees')}
-            />
-
-            {/* Section 5: Featured Collections carousel */}
-            <CategoryCarousel
-              customCategories={cmsContent?.categoryCarousel?.length ? cmsContent.categoryCarousel : cmsContent?.categories}
-              onSelectCategory={(cat) => handleNavigate('collection', cat)}
             />
 
             {/* Section 6: Full-width lookbook banner (TONTO MADE) */}
@@ -766,20 +777,20 @@ export default function App() {
               onQuickView={(p) => setQuickViewProduct(p)}
               onOpenProduct={handleOpenProduct}
               onShopAll={() => handleNavigate('collection', 'All')}
+              tontoMedia={cmsContent?.tontoOwnMake}
             />
 
-            {/* Private Drop 01 Waitlist Banner under TONTO MADE */}
             <DropWaitlistBanner
-              onOpenOffer={() => {
-                setIsOfferModalOpen(true);
-              }}
+              waitlistMedia={cmsContent?.offerModal?.dropWaitlist}
+              onOpenOffer={() => setIsOfferModalOpen(true)}
             />
 
-            {/* Section 7: Shoppable looks carousel with prominent center card */}
+            {/* Shoppable looks carousel */}
             <div id="shoppable-section">
               <ShoppableLooks
                 products={products}
                 customLooks={cmsContent?.shoppableLooks}
+                sectionHeading={cmsContent?.hero?.shoppableSection?.heading}
                 onSelectProduct={handleOpenProduct}
                 onQuickView={(p) => setQuickViewProduct(p)}
                 onOpenLook={(look) => {
@@ -1079,11 +1090,12 @@ export default function App() {
       {activeView !== 'admin' && (
         <button
           onClick={() => setIsConciergeOpen(!isConciergeOpen)}
-          className="fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-40 w-12 h-12 lg:w-13 lg:h-13 rounded-full bg-[#003F25] text-white flex items-center justify-center shadow-xl hover:bg-[#002e1b] transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#003F25] cursor-pointer"
+          className="fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-40 size-12 bg-[var(--tonto-paper)] border border-[#142b21] text-[#142b21] flex items-center justify-center shadow-lg hover:bg-[#142b21] hover:text-[var(--tonto-paper)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#142b21] cursor-pointer"
           aria-label="Direct enquiry"
+          aria-expanded={isConciergeOpen}
           title="Direct Enquiry"
         >
-          {isConciergeOpen ? <X size={19} strokeWidth={2.5} /> : <MessageSquare size={20} className="fill-white stroke-none" />}
+          {isConciergeOpen ? <X size={19} strokeWidth={2.5} /> : <MessageSquare size={20} strokeWidth={2} />}
         </button>
       )}
 

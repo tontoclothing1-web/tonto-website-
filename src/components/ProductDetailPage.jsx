@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowLeft, ArrowUpRight, Bookmark, Check, Ruler, ShoppingBag, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Share2, ZoomIn, X, Plus, Minus } from 'lucide-react';
+import { Bookmark, Check, MessageCircle, Ruler, ShoppingBag, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Share2, ZoomIn, X, Plus, Minus } from 'lucide-react';
 import ProductCard from './ProductCard';
 import SizeGuideModal from './SizeGuideModal';
+import './ProductDetailPage.css';
 
 export default function ProductDetailPage({
   product,
@@ -20,6 +21,7 @@ export default function ProductDetailPage({
   const [quantity, setQuantity] = useState(1);
   const [isZoomModalOpen, setIsZoomModalOpen] = useState(false);
   const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
+  const closeSizeGuide = useCallback(() => setIsSizeGuideOpen(false), []);
   const [activeAccordion, setActiveAccordion] = useState('measurements'); // 'desc' | 'measurements' | 'shipping'
   const [copiedShare, setCopiedShare] = useState(false);
 
@@ -65,6 +67,7 @@ export default function ProductDetailPage({
   if (!product) return null;
 
   const currentImage = product.images?.[selectedImgIndex] || product.images?.[0];
+  const isSoldOut = product.inStock === false || product.stock === 0;
   const relatedProducts = allProducts
     .filter((p) => p.id !== product.id && (p.category === product.category || p.isTrending))
     .slice(0, 4);
@@ -88,17 +91,16 @@ export default function ProductDetailPage({
   };
 
   return (
-    <div className="w-full bg-white text-[#111827] pb-36 lg:pb-24">
+    <div className="tonto-product-detail w-full pb-36 lg:pb-24">
       
       {/* Breadcrumb Navigation matching reference */}
-      <nav aria-label="Breadcrumb" className="max-w-[1600px] mx-auto px-5 sm:px-8 py-4 text-[12px] text-[#79867D] flex items-center justify-between border-b border-[#E0E5E1]">
+      <nav aria-label="Breadcrumb" className="tonto-product-detail__bread py-4 flex items-center justify-between">
         <ol className="flex items-center gap-1.5 overflow-hidden list-none p-0 m-0" itemScope itemType="https://schema.org/BreadcrumbList">
           <li className="flex items-center gap-1">
             <button
               onClick={onBack}
               className="hover:text-[#003F25] transition-colors cursor-pointer flex items-center gap-1"
             >
-              <ArrowLeft size={14} />
               <span>back</span>
             </button>
             <span className="text-[#D1D5DB]">/</span>
@@ -143,11 +145,11 @@ export default function ProductDetailPage({
       </nav>
 
       {/* Main Product Container */}
-      <div className="max-w-[1600px] mx-auto px-5 sm:px-8 pt-8 pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
+      <div className="tonto-product-detail__body pt-5 lg:pt-8 pb-16">
+        <div className="tonto-product-detail__layout">
           
           {/* Left Column: Image Gallery (7 cols on desktop) */}
-          <div className="lg:col-span-7 flex flex-col-reverse md:flex-row gap-4">
+          <div className="tonto-product-detail__gallery flex flex-col-reverse md:flex-row gap-3">
             
             {/* Thumbnail Strip */}
             {product.images && product.images.length > 1 && (
@@ -156,6 +158,7 @@ export default function ProductDetailPage({
                   <button
                     key={idx}
                     onClick={() => setSelectedImgIndex(idx)}
+                    aria-pressed={selectedImgIndex === idx}
                     className={`relative w-16 h-20 md:w-20 md:h-26 border overflow-hidden transition-all flex-shrink-0 cursor-pointer ${
                       selectedImgIndex === idx
                         ? 'border-[#003F25] ring-1 ring-[#003F25]'
@@ -170,7 +173,7 @@ export default function ProductDetailPage({
 
             {/* Main Stage Image with Touch Swipe */}
             <div
-              className="flex-1 relative aspect-[3/4.1] bg-[#F7F7F7] overflow-hidden border border-[#E0E5E1] group select-none touch-pan-y"
+              className="tonto-product-detail__photo flex-1 relative overflow-hidden group select-none touch-pan-y"
               onTouchStart={handleTouchStart}
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
@@ -236,6 +239,7 @@ export default function ProductDetailPage({
               {/* Bookmark Save Button */}
               <button
                 onClick={() => onToggleSave(product)}
+                aria-pressed={isSaved}
                 className={`absolute top-4 right-4 z-20 p-2.5 rounded-sm transition-all duration-150 ${
                   isSaved
                     ? 'bg-[#003F25] text-white shadow-md'
@@ -256,38 +260,35 @@ export default function ProductDetailPage({
                 <span className="hidden sm:inline">Zoom</span>
               </button>
 
-              <div className="absolute bottom-3 left-3 px-2.5 py-1 bg-white/90 backdrop-blur-xs text-[10px] font-bold text-[#003F25] uppercase tracking-widest border border-gray-200">
-                TONTO ARCHIVE
-              </div>
             </div>
 
           </div>
 
           {/* Right Column: Verified Details & Actions (5 cols on desktop, sticky) */}
-          <div className="lg:col-span-5 flex flex-col text-left lg:sticky lg:top-24 h-fit">
+          <div className="tonto-product-detail__info flex flex-col text-left">
             
             {/* Brand Category Tag */}
-            <p className="text-[11px] font-bold tracking-[0.2em] text-[#79867D] uppercase mb-1.5">
-              TONTO / UNISEX • {product.category}
+            <p className="tonto-product-detail__category">
+              {product.category}
             </p>
 
             {/* Title */}
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#003F25] uppercase tracking-tight mb-2 leading-tight">
+            <h1 className="tonto-product-detail__title">
               {product.title}
             </h1>
 
             {/* Price on enquiry */}
-            <div className="flex items-center gap-3 mb-6">
-              <span className="text-lg font-bold text-[#003F25]">
+            <div className="tonto-product-detail__price flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-6">
+              <span className="font-bold">
                 {product.price}
               </span>
-              <span className="text-[12px] text-[#79867D] border-l border-gray-300 pl-3">
-                Inclusive of all taxes
-              </span>
+              {Number(product.numericPrice) > 0 && (
+                <span className="tonto-product-detail__tax">Inclusive of all taxes</span>
+              )}
             </div>
 
             {/* Colour & Fit attributes */}
-            <div className="space-y-2 py-3 border-t border-b border-[#E0E5E1] text-[13px] mb-6">
+            <div className="tonto-product-detail__facts space-y-2 py-3 border-y mb-6">
               <div className="flex justify-between items-center">
                 <span className="text-[#79867D]">Colour</span>
                 <span className="font-semibold text-[#003F25] capitalize">{product.colour}</span>
@@ -298,7 +299,7 @@ export default function ProductDetailPage({
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-[#79867D]">Availability</span>
-                {(product.inStock === false || product.stock === 0) ? (
+                {isSoldOut ? (
                   <span className="font-medium text-rose-700 flex items-center gap-1">
                     <span className="w-2 h-2 rounded-full bg-rose-600 inline-block"></span>
                     <span>Sold Out / In Atelier Archive</span>
@@ -343,11 +344,8 @@ export default function ProductDetailPage({
                           key={sz}
                           type="button"
                           onClick={() => setSelectedSize(sz)}
-                          className={`py-3 text-[13px] font-bold border transition-all cursor-pointer ${
-                            isSel
-                              ? 'bg-[#003F25] text-white border-[#003F25] shadow-xs'
-                              : 'bg-white text-[#1F2937] border-gray-200 hover:border-[#003F25]'
-                          }`}
+                          aria-pressed={isSel}
+                          className="tonto-product-detail__size"
                         >
                           {sz}
                         </button>
@@ -369,7 +367,7 @@ export default function ProductDetailPage({
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    disabled={product.inStock === false || product.stock === 0}
+                    disabled={isSoldOut}
                     className="p-2 hover:bg-gray-100 text-[#003F25] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     aria-label="Decrease quantity"
                   >
@@ -381,7 +379,7 @@ export default function ProductDetailPage({
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => q + 1)}
-                    disabled={product.inStock === false || product.stock === 0}
+                    disabled={isSoldOut}
                     className="p-2 hover:bg-gray-100 text-[#003F25] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     aria-label="Increase quantity"
                   >
@@ -390,7 +388,7 @@ export default function ProductDetailPage({
                 </div>
               </div>
 
-              {(product.inStock === false || product.stock === 0) ? (
+              {isSoldOut ? (
                 <button
                   type="button"
                   disabled
@@ -402,7 +400,7 @@ export default function ProductDetailPage({
               ) : (
                 <button
                   onClick={() => onAddToCart(product, selectedSize, quantity)}
-                  className="w-full py-4 bg-[#003F25] hover:bg-[#002e1b] text-white text-[13px] font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm focus:outline-none focus:ring-2 focus:ring-[#003F25]"
+                  className="tonto-product-detail__buy w-full"
                 >
                   <ShoppingBag size={17} strokeWidth={2} />
                   <span>Add To Bag {quantity > 1 ? `(${quantity})` : ''} {selectedSize ? `• ${selectedSize}` : ''}</span>
@@ -412,15 +410,14 @@ export default function ProductDetailPage({
               <button
                 type="button"
                 onClick={() => onOpenEnquiry?.(product, selectedSize)}
-                className="w-full py-3.5 border border-[#003F25] text-[#003F25] hover:bg-[#F9FAF9] text-[13px] font-bold tracking-wider uppercase flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="tonto-product-detail__enquire w-full"
               >
                 <span>Ask about this piece</span>
-                <ArrowUpRight size={16} strokeWidth={2} />
               </button>
             </div>
 
             {/* Accordion Information Sections */}
-            <div className="divide-y divide-[#E0E5E1] border-t border-b border-[#E0E5E1] text-[13px]">
+            <div className="tonto-product-detail__accordions">
               
               {/* Measurements Accordion */}
               <div>
@@ -518,10 +515,9 @@ export default function ProductDetailPage({
 
         {/* Related Products Recommendation Grid */}
         {relatedProducts.length > 0 && (
-          <div className="mt-20 pt-12 border-t border-[#E0E5E1]">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-[14px] font-extrabold tracking-[0.08em] text-[#003F25] uppercase">
-                Complete The Fit / You May Also Like
+          <div className="tonto-product-detail__related">
+            <div className="flex flex-wrap items-baseline justify-between gap-3 mb-6">
+              <h2>Complete the fit
               </h2>
               <button
                 onClick={() => onNavigateCategory(product.category)}
@@ -548,7 +544,7 @@ export default function ProductDetailPage({
       </div>
 
       {/* Sticky Mobile Buy Action Bar (Android & iOS) */}
-      <div className="fixed bottom-0 pb-[max(0.625rem,env(safe-area-inset-bottom,0px))] left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#E0E5E1] px-4 pt-2.5 flex items-center justify-between gap-3 lg:hidden shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+      <div className="tonto-product-detail__mobile-bar fixed bottom-0 pb-[max(0.625rem,env(safe-area-inset-bottom,0px))] left-0 right-0 z-30 px-4 pt-2.5 flex items-center justify-between gap-3 lg:hidden">
         <div className="flex flex-col min-w-0">
           <div className="text-[14px] font-extrabold text-[#003F25] leading-tight truncate">
             {product.price}
@@ -562,18 +558,19 @@ export default function ProductDetailPage({
           <button
             type="button"
             onClick={() => onOpenEnquiry?.(product, selectedSize)}
-            className="p-2.5 border border-[#003F25] text-[#003F25] hover:bg-gray-50 rounded-xs transition-colors cursor-pointer"
+            className="tonto-product-detail__enquire"
             title="Ask about piece"
             aria-label="Enquire about piece"
           >
-            <ArrowUpRight size={15} />
+            <MessageCircle size={16} aria-hidden="true" />
           </button>
           <button
             onClick={() => onAddToCart(product, selectedSize, quantity)}
-            className="px-5 py-2.5 bg-[#003F25] hover:bg-[#002e1b] text-white text-[12px] font-bold tracking-wider uppercase flex items-center gap-2 rounded-xs shadow-sm transition-colors cursor-pointer active:scale-95"
+            disabled={isSoldOut}
+            className="tonto-product-detail__buy"
           >
             <ShoppingBag size={14} />
-            <span>Add to Bag</span>
+            <span>{isSoldOut ? 'Sold out' : 'Add to bag'}</span>
           </button>
         </div>
       </div>
@@ -581,8 +578,7 @@ export default function ProductDetailPage({
       {/* Measurement Guidance Modal */}
       <SizeGuideModal
         isOpen={isSizeGuideOpen}
-        onClose={() => setIsSizeGuideOpen(false)}
-        category={product.category}
+        onClose={closeSizeGuide}
       />
 
       {/* Image Zoom Lightbox Modal */}

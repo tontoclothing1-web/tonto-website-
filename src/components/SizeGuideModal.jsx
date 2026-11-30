@@ -1,17 +1,16 @@
 import React, { useEffect } from 'react';
 import { lockScroll, unlockScroll } from '../lib/scrollLock';
 import { createPortal } from 'react-dom';
-import { X, Ruler } from 'lucide-react';
+import { X } from 'lucide-react';
 
-export default function SizeGuideModal({ isOpen, onClose, category = 'Denim' }) {
+export default function SizeGuideModal({ isOpen, onClose }) {
   useEffect(() => {
+    if (!isOpen) return;
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
-    if (isOpen) {
-      lockScroll();
-      window.addEventListener('keydown', handleKeyDown);
-    }
+    lockScroll();
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
       unlockScroll();
       window.removeEventListener('keydown', handleKeyDown);
@@ -31,38 +30,32 @@ export default function SizeGuideModal({ isOpen, onClose, category = 'Denim' }) 
 
       {/* Modal Dialog */}
       <div
-        className="relative w-full max-w-lg bg-white border border-[#E0E5E1] shadow-2xl z-10 p-4 sm:p-8 rounded-xs text-left animate-scale-up max-h-[92vh] overflow-y-auto"
+        className="tonto-size-guide relative w-full max-w-xl shadow-2xl z-10 p-5 sm:p-8 text-left animate-scale-up max-h-[92vh] overflow-y-auto"
         role="dialog"
         aria-modal="true"
+        aria-labelledby="product-size-guide-title"
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-[#003F25] hover:opacity-70 transition-opacity rounded-full focus:outline-none"
+          className="absolute top-4 right-4 p-2 border border-[var(--tonto-rule)] hover:bg-[var(--tonto-wash)] cursor-pointer"
           aria-label="Close size guide"
         >
           <X size={18} strokeWidth={2} />
         </button>
 
-        <div className="flex items-center gap-2 text-[#003F25] mb-2">
-          <Ruler size={18} />
-          <span className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#79867D]">
-            MEASUREMENT GUIDANCE
-          </span>
-        </div>
-
-        <h2 className="text-xl font-extrabold text-[#003F25] uppercase tracking-tight mb-2">
+        <h2 className="tonto-size-guide__title" id="product-size-guide-title">
           Unisex Fit & Sizing Guide
         </h2>
-        <p className="text-[12px] text-[#6B7280] mb-5 leading-relaxed">
+        <p className="text-base text-[#4c5b50] mb-5 leading-relaxed">
           TONTO pieces are cut with modern streetwear proportions: wide leg openings for denim, dropped shoulders for tees, and relaxed rises for trousers.
         </p>
 
         {/* Denim & Bottoms Chart */}
         <div className="mb-5">
-          <h3 className="text-[12px] font-bold text-[#003F25] uppercase tracking-wider mb-2.5">
+          <h3 className="text-sm font-bold uppercase tracking-wider mb-2.5">
             Denim & Trousers (Inches)
           </h3>
-          <div className="overflow-x-auto border border-[#E0E5E1] rounded-xs text-[12px]">
+          <div className="tonto-size-guide__table overflow-x-auto">
             <table className="w-full text-left">
               <thead className="bg-[#F9FAF9] border-b border-[#E0E5E1] text-[#003F25] font-bold">
                 <tr>
@@ -104,10 +97,10 @@ export default function SizeGuideModal({ isOpen, onClose, category = 'Denim' }) 
 
         {/* Tops & Layering Chart */}
         <div className="mb-5">
-          <h3 className="text-[12px] font-bold text-[#003F25] uppercase tracking-wider mb-2.5">
+          <h3 className="text-sm font-bold uppercase tracking-wider mb-2.5">
             Oversized Tops & Shirts (Inches)
           </h3>
-          <div className="overflow-x-auto border border-[#E0E5E1] rounded-xs text-[12px]">
+          <div className="tonto-size-guide__table overflow-x-auto">
             <table className="w-full text-left">
               <thead className="bg-[#F9FAF9] border-b border-[#E0E5E1] text-[#003F25] font-bold">
                 <tr>
@@ -147,7 +140,7 @@ export default function SizeGuideModal({ isOpen, onClose, category = 'Denim' }) 
           </div>
         </div>
 
-        <div className="p-3 bg-[#F9FAF9] border border-[#E0E5E1] rounded-xs text-[11px] text-[#6B7280]">
+        <div className="p-3 border border-[var(--tonto-rule)] text-sm text-[#4c5b50]">
           <strong className="text-[#003F25]">Care Note:</strong> Individual thrift and surplus items can vary by 0.5–1 inch due to specialized wash treatments. For custom flat measurements of any piece, use the "Ask about this piece" button.
         </div>
       </div>

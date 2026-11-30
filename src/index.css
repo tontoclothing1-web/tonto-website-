@@ -30,6 +30,13 @@
 
 @layer base {
   :root {
+    --tonto-paper: #fff;
+    --tonto-forest: #142b21;
+    --tonto-ink: var(--tonto-forest);
+    --tonto-wash: color-mix(in srgb, var(--tonto-paper) 93%, var(--tonto-forest));
+    --tonto-rule: color-mix(in srgb, var(--tonto-paper) 80%, var(--tonto-forest));
+    --tonto-display: 'Arial Black', 'Arial', sans-serif;
+    --tonto-gutter: clamp(1.15rem, 4vw, 4.5rem);
     --font-heading: "Futura PT Book", "Futura PT", "Futura PT Fallback", "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-body: "Futura PT Book", "Futura PT", "Futura PT Fallback", "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-button: "Futura PT Book", "Futura PT", "Futura", "Jost", Arial, sans-serif;
@@ -37,7 +44,7 @@
     --brand-green-hover: #002e1b;
     --brand-secondary: #5A665E;
     --brand-divider: #E0E5E1;
-    --brand-bg: #FFFFFF;
+    --brand-bg: var(--tonto-paper);
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
     --safe-left: env(safe-area-inset-left, 0px);
@@ -49,15 +56,15 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
-    background-color: #FFFFFF;
+    background-color: var(--tonto-paper);
     color-scheme: light;
   }
 
   body {
     font-family: var(--font-body);
     letter-spacing: -0.01em;
-    color: #111827;
-    background-color: #FFFFFF;
+    color: var(--tonto-ink);
+    background-color: var(--tonto-paper);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

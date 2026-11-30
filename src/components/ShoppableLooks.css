@@ -1,0 +1,100 @@
+.shoppable-looks {
+  padding-block: clamp(1.65rem, 3.5vw, 3.5rem);
+  background: var(--tonto-paper);
+  color: var(--tonto-forest);
+}
+
+.shoppable-looks__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  margin-bottom: clamp(.75rem, 1.45vw, 1.25rem);
+}
+
+.shoppable-looks__title {
+  font: 900 clamp(1.8rem, 4.2vw, 4rem)/.94 var(--tonto-display);
+  letter-spacing: -.07em;
+}
+
+.shoppable-looks__title em {
+  font: italic 400 1.14em/.85 Georgia, serif;
+  letter-spacing: -.08em;
+}
+
+.shoppable-looks__controls {
+  align-self: center;
+}
+
+.shoppable-looks__track {
+  padding-block: 2px;
+}
+
+.shoppable-looks__track:focus-visible {
+  outline: 2px solid var(--tonto-forest);
+  outline-offset: -2px;
+}
+
+.shoppable-looks__media {
+  aspect-ratio: 4 / 5;
+  background: var(--tonto-forest);
+}
+
+.shoppable-looks__caption {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem;
+  min-height: 3.9rem;
+  margin-top: .5rem;
+  padding: .5rem;
+  border: 1px solid var(--tonto-rule);
+  color: var(--tonto-forest);
+  text-align: left;
+  cursor: pointer;
+}
+
+.shoppable-looks__caption--active,
+.shoppable-looks__caption:hover {
+  border-color: var(--tonto-forest);
+}
+
+.shoppable-looks__count {
+  flex-shrink: 0;
+  font-size: .8rem;
+}
+
+.shoppable-looks__pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: .6rem;
+}
+
+.shoppable-looks__pagination button {
+  display: grid;
+  width: 1.8rem;
+  min-height: 1.8rem;
+  place-items: center;
+  cursor: pointer;
+}
+
+.shoppable-looks__pagination button::before {
+  width: .38rem;
+  height: .38rem;
+  border-radius: 1rem;
+  background: var(--tonto-forest);
+  opacity: .38;
+  content: "";
+  transition: width .2s ease, opacity .2s ease;
+}
+
+.shoppable-looks__pagination button[aria-current]::before {
+  width: 1.1rem;
+  opacity: 1;
+}
+
+.shoppable-looks__pagination button:hover::before {
+  opacity: 1;
+}

@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowLeft, ArrowUpRight, Trash2, Plus, Minus, ShoppingBag, Send, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowLeft, Trash2, Plus, Minus, ShoppingBag, Send, ShieldCheck, Truck } from 'lucide-react';
+import './StoreFlow.css';
 
 export default function CartPage({
   cartItems,
@@ -25,10 +26,10 @@ export default function CartPage({
   };
 
   return (
-    <div className="w-full bg-white text-[#111827] pb-32 lg:pb-24">
+    <div className="store-flow w-full pb-32 lg:pb-24">
       
       {/* Breadcrumb Navigation */}
-      <div className="max-w-[1600px] mx-auto px-5 sm:px-8 py-4 text-[12px] text-[#79867D] flex items-center justify-between border-b border-[#E0E5E1]">
+      <div className="store-flow__breadcrumbs max-w-[1600px] mx-auto px-5 sm:px-8 py-4 text-[#535e52] flex items-center justify-between border-b border-[var(--tonto-rule)]">
         <div className="flex items-center gap-1.5">
           <button
             onClick={onNavigateHome}
@@ -50,19 +51,17 @@ export default function CartPage({
       </div>
 
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8 pt-10">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#003F25] uppercase tracking-tight mb-2">
-          Your Shopping Bag ({totalQuantity})
-        </h1>
-        <p className="text-[13px] text-[#79867D] mb-10">
-          Curated pieces reserved from the TONTO archive in Coimbatore, Tamil Nadu.
-        </p>
+        <div className="store-flow__masthead">
+          <h1>Shopping bag <span className="store-flow__count">{totalQuantity}</span></h1>
+          <p>Review your sizes and quantities before checkout.</p>
+        </div>
 
         {cartItems.length > 0 ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             
             {/* Left 8 cols: Cart Table / Item list */}
             <div className="lg:col-span-8">
-              <div className="border border-[#E0E5E1] divide-y divide-[#E0E5E1]">
+              <div className="border border-[var(--tonto-rule)] divide-y divide-[var(--tonto-rule)] bg-[#ffffff]">
                 <div className="hidden sm:grid grid-cols-12 px-6 py-3 bg-[#F9FAF9] text-[11px] font-bold text-[#003F25] uppercase tracking-wider">
                   <div className="col-span-6">Piece</div>
                   <div className="col-span-3 text-center">Quantity</div>
@@ -152,7 +151,7 @@ export default function CartPage({
                   onClick={onNavigateCollection}
                   className="text-[#003F25] font-semibold hover:underline cursor-pointer"
                 >
-                  ← Browse More Archive Pieces
+                  Browse more pieces
                 </button>
               </div>
 
@@ -178,8 +177,8 @@ export default function CartPage({
 
             {/* Right 4 cols: Summary & Checkout */}
             <div className="lg:col-span-4">
-              <div className="border border-[#E0E5E1] p-6 bg-white sticky top-24">
-                <h2 className="text-[13px] font-extrabold tracking-wider text-[#003F25] uppercase pb-3 border-b border-[#E0E5E1] mb-4">
+              <div className="store-flow__summary p-6 lg:sticky lg:top-[calc(var(--site-header-height,106px)+1rem)]">
+                <h2 className="store-flow__summary-heading">
                   Bag Summary
                 </h2>
 
@@ -205,10 +204,9 @@ export default function CartPage({
                 <div className="py-4">
                   <button
                     onClick={onNavigateCheckout}
-                    className="w-full py-4 bg-[#003F25] hover:bg-[#002e1b] text-white text-[13px] font-bold tracking-wider uppercase transition-colors cursor-pointer flex items-center justify-center gap-2 mb-3 shadow-sm"
+                    className="store-flow__primary w-full px-4 py-4 font-bold tracking-wide uppercase transition-colors cursor-pointer mb-3"
                   >
-                    <span>Proceed to Checkout</span>
-                    <ArrowUpRight size={16} />
+                    Proceed to Checkout
                   </button>
 
                   <button
@@ -228,17 +226,14 @@ export default function CartPage({
 
           </div>
         ) : (
-          <div className="py-24 text-center max-w-md mx-auto">
-            <ShoppingBag size={48} className="mx-auto text-gray-300 mb-4" strokeWidth={1.5} />
-            <h2 className="text-xl font-extrabold text-[#003F25] uppercase tracking-tight mb-2">
-              Your Bag is Empty
+          <div className="store-flow__empty">
+            <ShoppingBag size={32} strokeWidth={1.5} />
+            <h2 className="font-extrabold">
+              Your bag is empty
             </h2>
-            <p className="text-[13px] text-[#79867D] mb-8">
-              Explore our collection of unisex thrift silhouettes, heavy washed denim, and vintage graphics.
-            </p>
             <button
               onClick={onNavigateCollection}
-              className="px-8 py-3.5 bg-[#003F25] text-white text-[12px] font-bold uppercase tracking-wider hover:bg-[#002e1b] transition-colors cursor-pointer"
+              className="store-flow__primary mt-2 px-6 py-3.5 font-bold uppercase tracking-wide transition-colors cursor-pointer"
             >
               Explore Collection
             </button>

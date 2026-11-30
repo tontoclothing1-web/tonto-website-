@@ -251,7 +251,7 @@ export default function EnquiryModal({ product: initialProduct = null, initialSi
 
       {/* Modal Card */}
       <div
-        className="relative w-full max-w-xl bg-white border border-[#E0E5E1] shadow-2xl z-10 p-5 sm:p-7 my-auto animate-scale-up text-left max-h-[92vh] overflow-y-auto"
+        className="editorial-dialog relative w-full max-w-xl border z-10 p-5 sm:p-7 my-auto animate-scale-up text-left max-h-[92vh] overflow-y-auto"
         role="dialog"
         aria-modal="true"
         aria-labelledby="enquiry-modal-title"

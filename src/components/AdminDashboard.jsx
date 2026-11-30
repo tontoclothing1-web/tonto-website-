@@ -2253,8 +2253,8 @@ export default function AdminDashboard({
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen min-h-dvh bg-[#0A1A12] flex items-center justify-center p-4 sm:p-6 text-white select-none">
-        <div className="w-full max-w-md bg-[#10241A] border border-[#204E36] rounded-sm p-8 shadow-2xl relative animate-scale-up text-left">
+      <div className="studio-desk-login min-h-screen min-h-dvh flex items-center justify-center p-4 sm:p-6 text-white">
+        <div className="studio-desk-login__card w-full max-w-md border p-7 sm:p-9 relative animate-scale-up text-left">
           
           <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
             <div className="flex items-center gap-3">
@@ -2262,8 +2262,8 @@ export default function AdminDashboard({
                 <Lock size={18} />
               </div>
               <div>
-                <h1 className="text-xl font-bold uppercase tracking-tight font-['Futura_PT_Book',sans-serif]">
-                  TONTO ADMIN DESK
+                <h1 className="studio-desk-login__title">
+                  Studio desk
                 </h1>
                 <p className="text-[11px] text-[#A5B4AB] tracking-widest uppercase">
                   MANAGEMENT PORTAL • COIMBATORE
@@ -2309,7 +2309,7 @@ export default function AdminDashboard({
             <button
               type="submit"
               disabled={isAuthBusy}
-              className="w-full py-3.5 bg-[#003F25] hover:bg-[#002e1b] text-white font-bold text-[12px] uppercase tracking-widest rounded-xs transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-md border border-[#166534] disabled:opacity-60 disabled:cursor-wait"
+              className="store-button store-button--inverse w-full gap-2 disabled:opacity-60 disabled:cursor-wait"
             >
               <span>{isAuthBusy ? 'VERIFYING\u2026' : 'ACCESS ADMIN DESK'}</span>
               {isAuthBusy ? <RefreshCw size={15} className="animate-spin" /> : <Unlock size={15} />}
@@ -2333,7 +2333,7 @@ export default function AdminDashboard({
 
   // MAIN ADMIN CONSOLE
   return (
-    <div className="min-h-screen min-h-dvh pb-[calc(2rem+env(safe-area-inset-bottom,0px))] bg-[#F6F8F6] text-[#111111] flex flex-col font-sans select-none text-left">
+    <div className="studio-desk min-h-screen min-h-dvh pb-[calc(2rem+env(safe-area-inset-bottom,0px))] text-[#17231b] flex flex-col font-sans select-none text-left">
       
       {/* Toast Notification */}
       {toastMessage && (
@@ -2344,7 +2344,7 @@ export default function AdminDashboard({
       )}
 
       {/* Top Admin Header Bar */}
-      <header className="sticky top-0 z-40 bg-[#0D1E16] text-white border-b border-[#1A3828] px-3 sm:px-8 py-3 sm:py-3.5 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] shadow-md">
+      <header className="studio-desk__header sticky top-0 z-40 text-white border-b px-3 sm:px-8 py-3 sm:py-3.5 pt-[calc(0.75rem+env(safe-area-inset-top,0px))]">
         <div className="max-w-[1600px] mx-auto flex items-center justify-between gap-2.5 sm:gap-4">
           
           {/* Left Brand Identifier */}
@@ -2354,7 +2354,7 @@ export default function AdminDashboard({
               className="flex items-center gap-2 group cursor-pointer shrink-0"
               title="Click to visit live store"
             >
-              <Logo variant="admin" alt="TONTO Clothing" className="h-6 sm:h-7 w-auto object-contain" />
+              <Logo variant="wordmark" alt="TONTO Clothing" className="w-auto object-contain" />
               <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.18em] bg-white/15 px-1.5 sm:px-2 py-0.5 rounded-xs text-[#E0E5E1] whitespace-nowrap">
                 ADMIN DESK
               </span>
@@ -2369,7 +2369,7 @@ export default function AdminDashboard({
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <button
               onClick={handleOpenAddProduct}
-              className="px-2.5 sm:px-3.5 py-1.5 bg-[#003F25] hover:bg-[#002e1b] text-white border border-[#22C55E]/40 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider rounded-xs flex items-center gap-1 sm:gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+              className="px-2.5 sm:px-3.5 py-2 bg-[var(--tonto-paper)] hover:bg-[#ffffff] text-[#17231b] text-xs font-bold uppercase tracking-wider flex items-center gap-1 sm:gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
             >
               <Plus size={13} className="shrink-0" />
               <span>ADD PIECE</span>
@@ -4513,13 +4513,15 @@ export default function AdminDashboard({
               {/* Section Sub-Navigation Tabs */}
               <div className="flex items-center gap-1 overflow-x-auto pb-2 border-b border-gray-200 no-scrollbar">
                 {[
-                  { id: 'hero', label: '1. Hero Section' },
-                  { id: 'graphic', label: '2. The Graphic Edit' },
-                  { id: 'lookbook', label: '3. Lookbook Banner' },
-                  { id: 'categories', label: '4. Category Carousel' },
-                  { id: 'shoppable', label: '5. Shoppable Looks' },
-                  { id: 'about', label: '6. About Us Page' },
-                  { id: 'couponModal', label: '7. Coupon Pop-up' }
+                  { id: 'hero', label: '1. Hero & Transition' },
+                  { id: 'trending', label: '2. Trending Styles' },
+                  { id: 'categories', label: '3. Category Carousel' },
+                  { id: 'graphic', label: '4. The Graphic Edit' },
+                  { id: 'lookbook', label: '5. Lookbook & TONTO Made' },
+                  { id: 'waitlist', label: '6. Drop Waitlist' },
+                  { id: 'shoppable', label: '7. Shoppable Looks' },
+                  { id: 'about', label: '8. About Us Page' },
+                  { id: 'couponModal', label: '9. Coupon Pop-up' }
                 ].map((tab) => (
                   <button
                     key={tab.id}
@@ -4536,8 +4538,25 @@ export default function AdminDashboard({
                 ))}
               </div>
 
-              {/* SUB-SECTION 1: HERO SECTION */}
-              {cmsSectionTab === 'hero' && (
+              {/* SUB-SECTION 1: HERO SECTION & TRANSITION FEATURED PRODUCT */}
+              {cmsSectionTab === 'hero' && (() => {
+                const story = cms.hero?.story || DEFAULT_CMS_CONTENT.hero.story;
+                const selectedStoryProduct = products.find(
+                  (p) => p.id === story.productId || p.slug === story.productId
+                );
+                const updateStory = (patch) => {
+                  const updated = {
+                    ...cms,
+                    hero: {
+                      ...cms.hero,
+                      story: { ...story, ...patch }
+                    }
+                  };
+                  handleSaveCms(updated);
+                };
+
+                return (
+                <div className="space-y-6">
                 <div className="bg-white border border-[#E0E5E1] rounded-xs p-5 sm:p-7 space-y-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-3">
                     <div>
@@ -4569,9 +4588,12 @@ export default function AdminDashboard({
                       <h2 className="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight font-['Futura_PT_Book',sans-serif] leading-tight drop-shadow-md">
                         {cms.hero?.headline || 'MADE TO BE DIFFERENT'}
                       </h2>
-                      <div className="mt-3">
+                      <div className="mt-3 flex flex-wrap items-center gap-3">
                         <span className="inline-block px-4 py-2 bg-white text-black text-[10px] sm:text-[11px] font-bold tracking-widest uppercase">
                           {cms.hero?.buttonText || 'SHOP THE NEW ARRIVALS'}
+                        </span>
+                        <span className="inline-block text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase underline underline-offset-4 text-white/90">
+                          {cms.hero?.discoverText || 'Discover TONTO Made'}
                         </span>
                       </div>
                     </div>
@@ -4582,7 +4604,7 @@ export default function AdminDashboard({
                     {/* Image Selector & Uploader */}
                     <div className="space-y-3 bg-[#F9FAF9] p-4 rounded-xs border border-gray-200">
                       <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-800">
-                        1. Change Hero Picture
+                        1. Hero Pictures (Desktop & Mobile)
                       </label>
                       
                       <div>
@@ -4613,12 +4635,23 @@ export default function AdminDashboard({
                           className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white hover:bg-gray-50 border border-gray-300 text-gray-800 text-[11.5px] font-bold uppercase rounded-xs cursor-pointer shadow-xs"
                         >
                           <Upload size={13} />
-                          <span>Upload From Device</span>
+                          <span>Upload Desktop</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleUploadCmsImage((mediaUrl) => {
+                            const updated = { ...cms, hero: { ...cms.hero, mobileImage: mediaUrl } };
+                            handleSaveCms(updated);
+                          })}
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white hover:bg-gray-50 border border-gray-300 text-gray-800 text-[11.5px] font-bold uppercase rounded-xs cursor-pointer shadow-xs"
+                        >
+                          <Upload size={13} />
+                          <span>Upload Mobile</span>
                         </button>
                       </div>
 
                       <div>
-                        <span className="text-[11px] text-gray-500 block mb-1">Or Direct Image URL:</span>
+                        <span className="text-[11px] text-gray-500 block mb-1">Desktop Image URL:</span>
                         <input
                           type="text"
                           value={cms.hero?.image || ''}
@@ -4627,6 +4660,20 @@ export default function AdminDashboard({
                             handleSaveCms(updated);
                           }}
                           placeholder="/assets/hero-banner-clean.jpg"
+                          className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] font-mono outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <span className="text-[11px] text-gray-500 block mb-1">Mobile Image URL (optional):</span>
+                        <input
+                          type="text"
+                          value={cms.hero?.mobileImage || ''}
+                          onChange={(e) => {
+                            const updated = { ...cms, hero: { ...cms.hero, mobileImage: e.target.value } };
+                            handleSaveCms(updated);
+                          }}
+                          placeholder="/assets/hero-banner-mobile.jpg"
                           className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] font-mono outline-none"
                         />
                       </div>
@@ -4665,7 +4712,7 @@ export default function AdminDashboard({
                       </div>
 
                       <div>
-                        <span className="text-[11px] text-gray-500 block mb-1">Button Text:</span>
+                        <span className="text-[11px] text-gray-500 block mb-1">Primary Button Text:</span>
                         <input
                           type="text"
                           value={cms.hero?.buttonText || ''}
@@ -4676,10 +4723,311 @@ export default function AdminDashboard({
                           className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
                         />
                       </div>
+
+                      <div>
+                        <span className="text-[11px] text-gray-500 block mb-1">Transition Link Text:</span>
+                        <input
+                          type="text"
+                          value={cms.hero?.discoverText || ''}
+                          onChange={(e) => {
+                            const updated = { ...cms, hero: { ...cms.hero, discoverText: e.target.value } };
+                            handleSaveCms(updated);
+                          }}
+                          placeholder="Discover TONTO Made"
+                          className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
-              )}
+
+                {/* HERO SCROLL TRANSITION FEATURED PRODUCT */}
+                <div className="bg-white border border-[#E0E5E1] rounded-xs p-5 sm:p-7 space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-3">
+                    <div>
+                      <h3 className="text-base font-bold uppercase tracking-wide text-[#111111]">
+                        Hero Scroll Transition — Featured Product
+                      </h3>
+                      <p className="text-xs text-[#767676]">
+                        Choose which product appears in the homepage scroll-reveal transition right below the hero banner, and customize its flat-lay & detail images.
+                      </p>
+                    </div>
+                    <span className="text-[11px] font-mono text-[#003F25] bg-emerald-50 px-2 py-0.5 rounded">
+                      Scroll Story Spotlight
+                    </span>
+                  </div>
+
+                  {/* Product Selector */}
+                  <div className="bg-[#F9FAF9] p-4 rounded-xs border border-gray-200 space-y-2">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-800">
+                      Select Featured Transition Product
+                    </label>
+                    <select
+                      value={story.productId || 'tonto-studios-waffle-black'}
+                      onChange={(e) => {
+                        const nextId = e.target.value;
+                        if (nextId === '__none__') {
+                          updateStory({ productId: '__none__' });
+                          return;
+                        }
+                        const prod = products.find((p) => p.id === nextId || p.slug === nextId);
+                        if (prod) {
+                          const imgs = Array.isArray(prod.images) ? prod.images.filter(Boolean) : [];
+                          updateStory({
+                            productId: prod.id,
+                            flatLayImage: imgs[0] || prod.image || '',
+                            detailImage: imgs[1] || imgs[0] || prod.image || '',
+                            label: prod.brand || 'TONTO MADE',
+                            title: prod.name || '',
+                            description: prod.description || '',
+                            buttonText: `View ${prod.name}`
+                          });
+                        } else {
+                          updateStory({ productId: nextId });
+                        }
+                      }}
+                      className="w-full px-3 py-2.5 bg-white border border-gray-300 rounded-xs text-[12.5px] font-semibold outline-none"
+                    >
+                      <option value="__none__">— Disable Scroll Transition (Hero Banner Only) —</option>
+                      {products.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name} ({p.category} • ₹{Number(p.price || 0).toLocaleString('en-IN')})
+                        </option>
+                      ))}
+                    </select>
+                    {selectedStoryProduct && (
+                      <p className="text-[11px] text-[#003F25]">
+                        Linked to catalog product: <strong>{selectedStoryProduct.name}</strong> — clicking &ldquo;{story.buttonText || `View ${selectedStoryProduct.name}`}&rdquo; on the homepage opens this product page.
+                      </p>
+                    )}
+                  </div>
+
+                  {story.productId !== '__none__' && (
+                    <>
+                      {/* Live Transition Preview */}
+                      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-[#F4F5F2] border border-gray-200 rounded-xs p-5">
+                        <div className="md:col-span-5 flex items-center justify-center">
+                          <img
+                            src={story.flatLayImage || selectedStoryProduct?.image || '/assets/products/tonto-studios-waffle-black-concrete.jpg'}
+                            alt={story.title || 'Transition product'}
+                            className="max-h-64 w-auto object-contain rounded-xs shadow-sm bg-white p-2"
+                          />
+                        </div>
+                        <div className="md:col-span-7 space-y-2.5">
+                          <div className="w-16 h-20 rounded-xs overflow-hidden border border-gray-300 bg-white">
+                            <img
+                              src={story.detailImage || selectedStoryProduct?.images?.[1] || selectedStoryProduct?.image || '/assets/products/tonto-studios-waffle-black-front.jpg'}
+                              alt="Detail swatch"
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#003F25]">
+                            {story.label || 'TONTO MADE'}
+                          </p>
+                          <h4 className="text-xl font-bold text-[#111111]">
+                            {story.title || selectedStoryProduct?.name || 'Waffle Longsleeve'}
+                          </h4>
+                          <p className="text-xs text-gray-600 leading-relaxed">
+                            {story.description || selectedStoryProduct?.description}
+                          </p>
+                          <span className="inline-block px-4 py-2 bg-[#111111] text-white text-[11px] font-bold uppercase tracking-wider">
+                            {story.buttonText || `View ${story.title || 'Product'}`}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Image & Copy Controls */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div className="space-y-4 bg-[#F9FAF9] p-4 rounded-xs border border-gray-200">
+                          <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-800">
+                            1. Transition Garment & Detail Images
+                          </label>
+
+                          <div className="space-y-2">
+                            <span className="text-[11px] font-semibold text-gray-700 block">Main Garment / Flat-Lay Photo:</span>
+                            <div className="flex gap-2">
+                              <input
+                                type="text"
+                                value={story.flatLayImage || ''}
+                                onChange={(e) => updateStory({ flatLayImage: e.target.value })}
+                                placeholder="/assets/products/..."
+                                className="flex-1 px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] font-mono outline-none"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => handleUploadCmsImage((url) => updateStory({ flatLayImage: url }))}
+                                className="inline-flex items-center gap-1 px-3 py-2 bg-white hover:bg-gray-50 border border-gray-300 text-gray-800 text-[11px] font-bold uppercase rounded-xs cursor-pointer"
+                              >
+                                <Upload size={12} />
+                                <span>Upload</span>
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            <span className="text-[11px] font-semibold text-gray-700 block">Secondary Detail / Swatch Photo:</span>
+                            <div className="flex gap-2">
+                              <input
+                                type="text"
+                                value={story.detailImage || ''}
+                                onChange={(e) => updateStory({ detailImage: e.target.value })}
+                                placeholder="/assets/products/..."
+                                className="flex-1 px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] font-mono outline-none"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => handleUploadCmsImage((url) => updateStory({ detailImage: url }))}
+                                className="inline-flex items-center gap-1 px-3 py-2 bg-white hover:bg-gray-50 border border-gray-300 text-gray-800 text-[11px] font-bold uppercase rounded-xs cursor-pointer"
+                              >
+                                <Upload size={12} />
+                                <span>Upload</span>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3 bg-[#F9FAF9] p-4 rounded-xs border border-gray-200">
+                          <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-800">
+                            2. Transition Product Copy
+                          </label>
+
+                          <div>
+                            <span className="text-[11px] text-gray-500 block mb-1">Kicker Label:</span>
+                            <input
+                              type="text"
+                              value={story.label || ''}
+                              onChange={(e) => updateStory({ label: e.target.value })}
+                              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
+                            />
+                          </div>
+
+                          <div>
+                            <span className="text-[11px] text-gray-500 block mb-1">Product Title:</span>
+                            <input
+                              type="text"
+                              value={story.title || ''}
+                              onChange={(e) => updateStory({ title: e.target.value })}
+                              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] font-bold outline-none"
+                            />
+                          </div>
+
+                          <div>
+                            <span className="text-[11px] text-gray-500 block mb-1">Description:</span>
+                            <textarea
+                              rows={2}
+                              value={story.description || ''}
+                              onChange={(e) => updateStory({ description: e.target.value })}
+                              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
+                            />
+                          </div>
+
+                          <div>
+                            <span className="text-[11px] text-gray-500 block mb-1">Button Text:</span>
+                            <input
+                              type="text"
+                              value={story.buttonText || ''}
+                              onChange={(e) => updateStory({ buttonText: e.target.value })}
+                              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+                </div>
+                );
+              })()}
+
+              {/* SUB-SECTION 2: TRENDING STYLES */}
+              {cmsSectionTab === 'trending' && (() => {
+                const trendingSection = cms.hero?.trendingSection || DEFAULT_CMS_CONTENT.hero.trendingSection;
+                const updateTrending = (patch) => {
+                  const updated = {
+                    ...cms,
+                    hero: {
+                      ...cms.hero,
+                      trendingSection: { ...trendingSection, ...patch }
+                    }
+                  };
+                  handleSaveCms(updated);
+                };
+                const slotIds = Array.isArray(trendingSection.productIds) ? trendingSection.productIds : [];
+
+                return (
+                <div className="bg-white border border-[#E0E5E1] rounded-xs p-5 sm:p-7 space-y-6">
+                  <div className="border-b border-gray-100 pb-3">
+                    <h3 className="text-base font-bold uppercase tracking-wide text-[#111111]">
+                      Trending Styles Row (5 Products)
+                    </h3>
+                    <p className="text-xs text-[#767676]">
+                      Edit the section heading, link text, and optionally pick up to 5 specific products (leave slots on Auto to show products marked Trending).
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#F9FAF9] p-4 rounded-xs border border-gray-200">
+                    <div>
+                      <span className="text-[11px] text-gray-500 block mb-1">Section Heading:</span>
+                      <input
+                        type="text"
+                        value={trendingSection.heading || ''}
+                        onChange={(e) => updateTrending({ heading: e.target.value })}
+                        className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] font-bold outline-none"
+                      />
+                    </div>
+                    <div>
+                      <span className="text-[11px] text-gray-500 block mb-1">Right Action Link Text:</span>
+                      <input
+                        type="text"
+                        value={trendingSection.linkText || ''}
+                        onChange={(e) => updateTrending({ linkText: e.target.value })}
+                        className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 bg-[#F9FAF9] p-4 rounded-xs border border-gray-200">
+                    <div className="flex items-center justify-between">
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-gray-800">
+                        Curated Product Slots (Optional Override)
+                      </label>
+                      {slotIds.some(Boolean) && (
+                        <button
+                          type="button"
+                          onClick={() => updateTrending({ productIds: [] })}
+                          className="text-[11px] font-semibold text-[#003F25] underline cursor-pointer"
+                        >
+                          Reset to Auto (Trending flag)
+                        </button>
+                      )}
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                      {[0, 1, 2, 3, 4].map((slotIdx) => (
+                        <div key={slotIdx} className="space-y-1">
+                          <span className="text-[10.5px] text-gray-500 block">Slot {slotIdx + 1}:</span>
+                          <select
+                            value={slotIds[slotIdx] || ''}
+                            onChange={(e) => {
+                              const next = [...slotIds];
+                              next[slotIdx] = e.target.value;
+                              updateTrending({ productIds: next.filter(Boolean) });
+                            }}
+                            className="w-full px-2.5 py-2 bg-white border border-gray-300 rounded-xs text-[11.5px] outline-none"
+                          >
+                            <option value="">Auto (Trending)</option>
+                            {products.map((p) => (
+                              <option key={p.id} value={p.id}>
+                                {p.name}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                );
+              })()}
 
               {/* SUB-SECTION 2: THE GRAPHIC EDIT */}
               {cmsSectionTab === 'graphic' && (
@@ -4916,8 +5264,22 @@ export default function AdminDashboard({
 
                     <div className="space-y-3 bg-[#F9FAF9] p-4 rounded-xs border border-gray-200">
                       <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-800">
-                        2. Headline & Call to Action
+                        2. Kicker, Headline & Call to Action
                       </label>
+
+                      <div>
+                        <span className="text-[11px] text-gray-500 block mb-1">Kicker / Eyebrow:</span>
+                        <input
+                          type="text"
+                          value={cms.lookbookBanner?.kicker || ''}
+                          onChange={(e) => {
+                            const updated = { ...cms, lookbookBanner: { ...cms.lookbookBanner, kicker: e.target.value } };
+                            handleSaveCms(updated);
+                          }}
+                          placeholder="Designed in Coimbatore"
+                          className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
+                        />
+                      </div>
 
                       <div>
                         <span className="text-[11px] text-gray-500 block mb-1">Headline:</span>
@@ -4946,8 +5308,251 @@ export default function AdminDashboard({
                       </div>
                     </div>
                   </div>
+
+                  {/* Studio Signatures (5 Featured TONTO Made Products on Homepage) */}
+                  <div className="border-t border-gray-200 pt-6 space-y-4">
+                    <div>
+                      <h4 className="text-sm font-bold uppercase tracking-wide text-[#111111]">
+                        Studio Signatures — Homepage Product Row (5 Pieces)
+                      </h4>
+                      <p className="text-xs text-[#767676]">
+                        Customize the heading, description, and which 5 products appear right below the TONTO Made banner.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#F9FAF9] p-4 rounded-xs border border-gray-200">
+                      <div>
+                        <span className="text-[11px] text-gray-500 block mb-1">Section Heading:</span>
+                        <input
+                          type="text"
+                          value={cms.tontoOwnMake?.studioHeading || ''}
+                          onChange={(e) => handleSaveCms({
+                            ...cms,
+                            tontoOwnMake: { ...cms.tontoOwnMake, studioHeading: e.target.value }
+                          })}
+                          className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] font-bold outline-none"
+                        />
+                      </div>
+                      <div>
+                        <span className="text-[11px] text-gray-500 block mb-1">Right Action Link Text:</span>
+                        <input
+                          type="text"
+                          value={cms.tontoOwnMake?.studioLinkText || ''}
+                          onChange={(e) => handleSaveCms({
+                            ...cms,
+                            tontoOwnMake: { ...cms.tontoOwnMake, studioLinkText: e.target.value }
+                          })}
+                          className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
+                        />
+                      </div>
+                      <div className="md:col-span-2">
+                        <span className="text-[11px] text-gray-500 block mb-1">Section Description:</span>
+                        <textarea
+                          rows={2}
+                          value={cms.tontoOwnMake?.studioDescription || ''}
+                          onChange={(e) => handleSaveCms({
+                            ...cms,
+                            tontoOwnMake: { ...cms.tontoOwnMake, studioDescription: e.target.value }
+                          })}
+                          className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-[#F9FAF9] p-4 rounded-xs border border-gray-200">
+                      {[0, 1, 2, 3, 4].map((slotIdx) => {
+                        const currentIds = Array.isArray(cms.tontoOwnMake?.featuredProductIds)
+                          ? cms.tontoOwnMake.featuredProductIds
+                          : DEFAULT_CMS_CONTENT.tontoOwnMake.featuredProductIds;
+                        return (
+                          <div key={slotIdx} className="space-y-1">
+                            <span className="text-[10.5px] font-semibold text-gray-600 block">Piece {slotIdx + 1}:</span>
+                            <select
+                              value={currentIds[slotIdx] || ''}
+                              onChange={(e) => {
+                                const nextIds = [...currentIds];
+                                nextIds[slotIdx] = e.target.value;
+                                handleSaveCms({
+                                  ...cms,
+                                  tontoOwnMake: { ...cms.tontoOwnMake, featuredProductIds: nextIds }
+                                });
+                              }}
+                              className="w-full px-2.5 py-2 bg-white border border-gray-300 rounded-xs text-[11.5px] outline-none"
+                            >
+                              <option value="">Auto Fallback</option>
+                              {products.map((p) => (
+                                <option key={p.id} value={p.id}>
+                                  {p.name}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
               )}
+
+              {/* SUB-SECTION 6: DROP WAITLIST BANNER */}
+              {cmsSectionTab === 'waitlist' && (() => {
+                const waitlist = cms.offerModal?.dropWaitlist || DEFAULT_CMS_CONTENT.offerModal.dropWaitlist;
+                const updateWaitlist = (patch) => {
+                  handleSaveCms({
+                    ...cms,
+                    offerModal: {
+                      ...cms.offerModal,
+                      dropWaitlist: { ...waitlist, ...patch }
+                    }
+                  });
+                };
+
+                return (
+                <div className="bg-white border border-[#E0E5E1] rounded-xs p-5 sm:p-7 space-y-6">
+                  <div className="border-b border-gray-100 pb-3">
+                    <h3 className="text-base font-bold uppercase tracking-wide text-[#111111]">
+                      Homepage Drop Waitlist Banner
+                    </h3>
+                    <p className="text-xs text-[#767676]">
+                      Edit the editorial photo, caption, drop title, and waitlist form copy on the homepage.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-[#F9FAF9] p-4 rounded-xs border border-gray-200">
+                    <div className="md:col-span-4">
+                      <div className="aspect-[3/4] rounded-xs overflow-hidden bg-gray-200 border border-gray-300">
+                        <img
+                          src={waitlist.image || '/assets/editorial/editorial-seated-camo.jpg'}
+                          alt={waitlist.caption || 'Drop waitlist'}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <p className="text-[11px] text-gray-500 mt-1.5 text-center">{waitlist.caption}</p>
+                    </div>
+                    <div className="md:col-span-8 space-y-2">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#003F25]">
+                        {waitlist.kicker}
+                      </span>
+                      <h4 className="text-2xl font-bold text-[#111111]">{waitlist.headline}</h4>
+                      <p className="text-xs text-gray-600">{waitlist.description}</p>
+                      <div className="pt-2 flex flex-wrap items-center gap-3">
+                        <span className="inline-block px-4 py-2 bg-[#111111] text-white text-[11px] font-bold uppercase tracking-wider">
+                          {waitlist.buttonText}
+                        </span>
+                        <span className="text-xs underline text-gray-700">{waitlist.offerLinkText}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div className="space-y-3 bg-[#F9FAF9] p-4 rounded-xs border border-gray-200">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-800">
+                        1. Editorial Photo & Caption
+                      </label>
+                      <select
+                        value={waitlist.image}
+                        onChange={(e) => updateWaitlist({ image: e.target.value })}
+                        className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
+                      >
+                        {GALLERY_PRESETS.map((p, i) => (
+                          <option key={i} value={p.url}>{p.label}</option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        onClick={() => handleUploadCmsImage((url) => updateWaitlist({ image: url }))}
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white hover:bg-gray-50 border border-gray-300 text-gray-800 text-[11.5px] font-bold uppercase rounded-xs cursor-pointer shadow-xs"
+                      >
+                        <Upload size={13} />
+                        <span>Upload Photo From Device</span>
+                      </button>
+                      <div>
+                        <span className="text-[11px] text-gray-500 block mb-1">Image URL:</span>
+                        <input
+                          type="text"
+                          value={waitlist.image || ''}
+                          onChange={(e) => updateWaitlist({ image: e.target.value })}
+                          className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] font-mono outline-none"
+                        />
+                      </div>
+                      <div>
+                        <span className="text-[11px] text-gray-500 block mb-1">Photo Caption:</span>
+                        <input
+                          type="text"
+                          value={waitlist.caption || ''}
+                          onChange={(e) => updateWaitlist({ caption: e.target.value })}
+                          className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-3 bg-[#F9FAF9] p-4 rounded-xs border border-gray-200">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-800">
+                        2. Drop Copy & Form Labels
+                      </label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <span className="text-[11px] text-gray-500 block mb-1">Kicker:</span>
+                          <input
+                            type="text"
+                            value={waitlist.kicker || ''}
+                            onChange={(e) => updateWaitlist({ kicker: e.target.value })}
+                            className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
+                          />
+                        </div>
+                        <div>
+                          <span className="text-[11px] text-gray-500 block mb-1">Drop Register Name:</span>
+                          <input
+                            type="text"
+                            value={waitlist.dropName || ''}
+                            onChange={(e) => updateWaitlist({ dropName: e.target.value })}
+                            className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <span className="text-[11px] text-gray-500 block mb-1">Headline:</span>
+                        <input
+                          type="text"
+                          value={waitlist.headline || ''}
+                          onChange={(e) => updateWaitlist({ headline: e.target.value })}
+                          className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] font-bold outline-none"
+                        />
+                      </div>
+                      <div>
+                        <span className="text-[11px] text-gray-500 block mb-1">Description:</span>
+                        <textarea
+                          rows={2}
+                          value={waitlist.description || ''}
+                          onChange={(e) => updateWaitlist({ description: e.target.value })}
+                          className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
+                        />
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <span className="text-[11px] text-gray-500 block mb-1">Submit Button:</span>
+                          <input
+                            type="text"
+                            value={waitlist.buttonText || ''}
+                            onChange={(e) => updateWaitlist({ buttonText: e.target.value })}
+                            className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
+                          />
+                        </div>
+                        <div>
+                          <span className="text-[11px] text-gray-500 block mb-1">Offer Link Text:</span>
+                          <input
+                            type="text"
+                            value={waitlist.offerLinkText || ''}
+                            onChange={(e) => updateWaitlist({ offerLinkText: e.target.value })}
+                            className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xs text-[12px] outline-none"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                );
+              })()}
 
               {/* SUB-SECTION 4: TONTO MADE ATELIER (3 CARDS) */}
               {cmsSectionTab === 'tontoMade' && (
@@ -5160,13 +5765,31 @@ export default function AdminDashboard({
               {/* SUB-SECTION 5: CATEGORY CAROUSEL */}
               {cmsSectionTab === 'categories' && (
                 <div className="bg-white border border-[#E0E5E1] rounded-xs p-5 sm:p-7 space-y-6">
-                  <div className="border-b border-gray-100 pb-3">
-                    <h3 className="text-base font-bold uppercase tracking-wide text-[#111111]">
-                      Category Carousel (6 Department Cards)
-                    </h3>
-                    <p className="text-xs text-[#767676]">
-                      Change the cover photos and subtitles for the 6 lifestyle department cards on the homepage.
-                    </p>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 pb-3">
+                    <div>
+                      <h3 className="text-base font-bold uppercase tracking-wide text-[#111111]">
+                        Category Carousel (6 Department Cards)
+                      </h3>
+                      <p className="text-xs text-[#767676]">
+                        Change the section heading, cover photos, and subtitles for the 6 lifestyle department cards on the homepage.
+                      </p>
+                    </div>
+                    <div className="sm:w-64">
+                      <span className="text-[10.5px] text-gray-500 block mb-1">Section Heading:</span>
+                      <input
+                        type="text"
+                        value={cms.hero?.categoriesSection?.heading || ''}
+                        onChange={(e) => handleSaveCms({
+                          ...cms,
+                          hero: {
+                            ...cms.hero,
+                            categoriesSection: { ...cms.hero?.categoriesSection, heading: e.target.value }
+                          }
+                        })}
+                        placeholder="Shop by category"
+                        className="w-full px-3 py-1.5 bg-[#F9FAF9] border border-gray-300 rounded-xs text-[12px] font-bold outline-none"
+                      />
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -5445,6 +6068,22 @@ export default function AdminDashboard({
                         <p className="text-xs text-[#767676] mt-1">
                           Dynamic editorial carousel. Add images OR motion videos (MP4/WebM), customize total costume prices, and manage separate garment pieces (shirt, denim, coat, etc.).
                         </p>
+                        <div className="mt-3 max-w-xs">
+                          <span className="text-[10.5px] text-gray-500 block mb-1">Homepage Section Heading:</span>
+                          <input
+                            type="text"
+                            value={cms.hero?.shoppableSection?.heading || ''}
+                            onChange={(e) => handleSaveCms({
+                              ...cms,
+                              hero: {
+                                ...cms.hero,
+                                shoppableSection: { ...cms.hero?.shoppableSection, heading: e.target.value }
+                              }
+                            })}
+                            placeholder="Shop the look"
+                            className="w-full px-3 py-1.5 bg-[#F9FAF9] border border-gray-300 rounded-xs text-[12px] font-bold outline-none"
+                          />
+                        </div>
                       </div>
 
                       <div className="flex items-center gap-2 flex-shrink-0">
