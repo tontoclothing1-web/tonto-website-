@@ -36,9 +36,10 @@ export default function HeroStory({ heroMedia, storyMedia, onShopNow, featuredPr
     function render() {
       if (!scroll || document.body.style.position === 'fixed') return;
 
+      const viewportH = document.documentElement.clientHeight || window.innerHeight;
       const progress = desktop.matches
         ? Math.min(1, Math.max(0, (window.scrollY - trackTop + headerHeight) / travel))
-        : progressBetween(window.innerHeight - feature.getBoundingClientRect().top, 0, window.innerHeight * 0.5);
+        : progressBetween(viewportH - feature.getBoundingClientRect().top, 0, viewportH * 0.5);
 
       if (progress === lastProgress) return;
       lastProgress = progress;

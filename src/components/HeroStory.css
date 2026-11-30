@@ -119,6 +119,8 @@
   color: var(--tonto-ink);
   font-weight: 700;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .hero-story__product-link:hover,
@@ -128,20 +130,25 @@
 
 @media (max-width: 899px), (max-height: 599px) {
   .hero-story__feature {
-    padding: 2.25rem 1.25rem 2.75rem;
+    padding: 2.25rem max(1.25rem, env(safe-area-inset-right)) 2.75rem max(1.25rem, env(safe-area-inset-left));
     gap: 1.15rem;
     text-align: center;
     background: radial-gradient(ellipse at 50% 24%, #3c5542, var(--tonto-forest) 72%);
+    isolation: isolate;
   }
 
   .hero-story__lift {
     width: min(62vw, 240px);
     margin-top: 1.5rem;
     will-change: transform, opacity;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
   }
 
   .hero-story__garment {
     aspect-ratio: 1 / 1.04;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
   }
 
   .hero-story__cord {
@@ -150,6 +157,8 @@
     bottom: 94%;
     opacity: .6;
     transform-origin: bottom;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
   }
 
   .hero-story__details {
@@ -157,12 +166,16 @@
     flex-direction: column;
     align-items: center;
     width: min(100%, 22rem);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
   }
 
   .hero-story__swatch {
     width: 5.5rem;
     height: 3.25rem;
     margin-bottom: .75rem;
+    -webkit-transform: rotate(3deg) translateZ(0);
+    transform: rotate(3deg) translateZ(0);
   }
 
   .hero-story__details h2 {
@@ -185,21 +198,22 @@
 
   .hero-story[data-story-motion] .hero-story__lift {
     opacity: calc(.25 + .75 * var(--lift-progress, 1));
-    transform: translateY(calc(1.75rem * (1 - var(--lift-progress, 1))))
+    transform: translate3d(0, calc(1.75rem * (1 - var(--lift-progress, 1))), 0)
       scale(calc(.92 + .08 * var(--lift-progress, 1)));
   }
 
   .hero-story[data-story-motion] .hero-story__cord {
-    transform: scaleY(var(--lift-progress, 1));
+    transform: scale3d(1, var(--lift-progress, 1), 1);
     opacity: calc(.6 * var(--lift-progress, 1));
   }
 
   .hero-story[data-story-motion] .hero-story__details {
     opacity: calc(.2 + .8 * var(--detail-progress, 1));
-    transform: translateY(calc(1rem * (1 - var(--detail-progress, 1))));
+    transform: translate3d(0, calc(1rem * (1 - var(--detail-progress, 1))), 0);
   }
 
   .hero-story[data-story-motion] .hero-story__feature {
+    overflow: hidden;
     overflow: clip;
   }
 }
