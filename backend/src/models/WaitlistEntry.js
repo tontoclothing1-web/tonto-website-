@@ -45,7 +45,7 @@ export async function findWaitlistEntry({ dropName, email = '', name = '', phone
   let query = sb.from(WAITLIST_TABLE).select('*').eq('drop_name', dropName);
   const cleanEmail = String(email || '').trim().toLowerCase();
   if (cleanEmail) {
-    query = query.ilike('email', cleanEmail);
+    query = query.eq('email', cleanEmail);
   } else {
     query = query.eq('name', String(name || '')).eq('phone', String(phone || ''));
   }

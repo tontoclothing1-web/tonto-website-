@@ -1,28 +1,37 @@
 import { useState } from 'react';
 import Logo from './Logo';
 import { BRAND_INFO } from '../data/products';
-import { submitNewsletter, mirror, readList } from '../lib/capture';
+import { submitNewsletter } from '../lib/capture';
 import './StorefrontChrome.css';
 
 const exploreLinks = [
-  { label: 'New Arrivals', view: 'new-arrivals' },
-  { label: 'Featured Styles', view: 'featured' },
-  { label: 'The Full Collection', view: 'collection', value: 'All' },
-  { label: 'Washed & Wide Denim', view: 'collection', value: 'Denim', href: '#/collection?category=Denim' },
-  { label: 'TONTO Made', view: 'lookbook' },
-  { label: 'About TONTO', view: 'about' },
+  ['New Arrivals', '/#/new-arrivals'],
+  ['Featured Styles', '/#/featured'],
+  ['The Full Collection', '/#/collection'],
+  ['Washed & Wide Denim', '/#/collection?category=Denim'],
+  ['TONTO Made', '/#/tonto-made'],
+  ['About TONTO', '/#/about'],
 ];
 
 const careLinks = [
-  { label: 'Sign In / Member Access', view: 'account' },
-  { label: 'Coimbatore Location & Map', view: 'visit' },
-  { label: 'Shipping & Dispatch', view: 'policy', value: 'shipping' },
-  { label: 'Returns & Exchanges', view: 'policy', value: 'returns' },
-  { label: 'Garment Measuring Guide', view: 'policy', value: 'size-guide' },
-  { label: 'Privacy & Terms', view: 'policy', value: 'privacy' },
+  ['Sign In / Member Access', '/#/account'],
+  ['Coimbatore Location & Map', '/#/visit'],
+  ['Shipping & Dispatch', '/#/policy/shipping'],
+  ['Returns & Exchanges', '/#/policy/returns'],
+  ['Garment Measuring Guide', '/#/policy/size-guide'],
+  ['Privacy Policy', '/#/policy/privacy'],
+  ['Terms of Service', '/#/policy/terms'],
 ];
 
-export default function Footer({ onNavigate, onOpenAccount, onNavigateAdmin }) {
+function scrollOnSamePage(event) {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (event.currentTarget.href === window.location.href) {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+}
+
+export default function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const [newsletterBusy, setNewsletterBusy] = useState(false);
@@ -40,52 +49,22 @@ export default function Footer({ onNavigate, onOpenAccount, onNavigateAdmin }) {
     setNewsletterBusy(true);
     setNewsletterNote('');
 
-    // Submit to the owner's CRM, then update the local dashboard's mirrors.
-    const name = email.split('@')[0].replace(/[._-]/g, ' ');
-    const result = await submitNewsletter({ email, name, source: 'Footer Drop Alerts' });
+    const result = await submitNewsletter({ email });
+    setNewsletterBusy(false);
 
-    if (result.rejected) {
-      setNewsletterBusy(false);
-      setNewsletterNote(result.error || 'Could not subscribe that address.');
+    if (!result.ok || result.data?.success !== true) {
+      setNewsletterNote(result.rejected ? result.error : 'Could not join the list right now. Please try again.');
       return;
     }
 
-    const date = new Date().toISOString().split('T')[0];
-    const subscribers = readList('tonto_admin_subscribers');
-    if (!subscribers.some((subscriber) => String(subscriber?.email).toLowerCase() === email)) {
-      mirror('tonto_admin_subscribers', { email, source: 'Footer Drop Alerts', date }, { append: true, max: 500, match: 'email' });
-    }
-
-    mirror('tonto_admin_leads', {
-      id: `LEAD-${Date.now().toString(36).toUpperCase().slice(-6)}`,
-      name,
-      phone: '',
-      email,
-      source: 'TONTO Made Drop Waitlist',
-      interest: 'Coimbatore Drop Alert Notifications',
-      estimatedValue: 4000,
-      stage: 'New',
-      date,
-      notes: 'Subscribed to drop alerts from storefront footer.',
-    });
-
-    setNewsletterBusy(false);
     setNewsletterSubscribed(true);
     setNewsletterEmail('');
   }
 
   function renderLinks(links) {
-    return links.map(({ label, view, value, href }) => (
+    return links.map(([label, href]) => (
       <li key={label}>
-        <a
-          href={href || (view === 'policy' ? `#/policy/${value}` : `#/${view}`)}
-          onClick={(event) => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            if (view === 'account' && onOpenAccount) onOpenAccount();
-            else onNavigate(view, value);
-          }}
-        >
+        <a href={href} onClick={scrollOnSamePage}>
           {label}
         </a>
       </li>
@@ -113,6 +92,7 @@ export default function Footer({ onNavigate, onOpenAccount, onNavigateAdmin }) {
                   type="email"
                   autoComplete="email"
                   required
+                  maxLength={160}
                   value={newsletterEmail}
                   onChange={(event) => setNewsletterEmail(event.target.value)}
                   placeholder="you@example.com"
@@ -141,9 +121,9 @@ export default function Footer({ onNavigate, onOpenAccount, onNavigateAdmin }) {
           </nav>
         </div>
 
-        <button type="button" className="tonto-footer__wordmark" onClick={() => onNavigate('home')} aria-label="Return to TONTO homepage">
+        <a href="/#/" className="tonto-footer__wordmark" onClick={scrollOnSamePage} aria-label="Return to TONTO homepage">
           <Logo variant="wordmark" alt="" aria-hidden="true" />
-        </button>
+        </a>
 
         <div className="tonto-footer__base">
           <p>© {new Date().getFullYear()} TONTO Clothing. All rights reserved.</p>

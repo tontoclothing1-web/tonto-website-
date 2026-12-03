@@ -8,7 +8,7 @@ export default function VisitUsModal({ isOpen, onClose }) {
   const landmark = "Opposite Prozone Mall";
   const phoneNumber = "+91 82483 21214";
   const phoneRaw = "+918248321214";
-  const googleMapsShareUrl = "https://share.google/6kenpRy2HPjbnZ9Lo";
+  const googleMapsShareUrl = BRAND_INFO.mapsUrl;
 
   useEffect(() => {
     const handleKeyDown = (e) => {

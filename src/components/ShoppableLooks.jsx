@@ -2,9 +2,11 @@ import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react'
 import { Volume2, VolumeX } from 'lucide-react';
 import { SHOPPABLE_LOOKS, PRODUCTS } from '../data/products';
 import { useCenteredCarousel } from '../hooks/useCenteredCarousel';
+import { useArchitecturalReveal } from '../hooks/useArchitecturalReveal';
 import './ShoppableLooks.css';
 
 export default function ShoppableLooks({ products = PRODUCTS, onSelectProduct, onQuickView, onOpenLook, customLooks, sectionHeading }) {
+  const headingRevealRef = useArchitecturalReveal('shop-the-look');
   const rawLooks = customLooks && customLooks.length > 0 ? customLooks : SHOPPABLE_LOOKS;
   
   // Format looks with authentic Rupee formatting
@@ -219,9 +221,11 @@ export default function ShoppableLooks({ products = PRODUCTS, onSelectProduct, o
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="home-shell shoppable-looks__header">
-        <h2 id="shop-the-look-title" className="shoppable-looks__title">
-          {!sectionHeading || sectionHeading === 'Shop the look' ? <>Shop the <em>look</em></> : sectionHeading}
+      <div ref={headingRevealRef} className="home-shell shoppable-looks__header architectural-reveal__rule">
+        <h2 id="shop-the-look-title" className="shoppable-looks__title architectural-reveal__title">
+          {!sectionHeading || sectionHeading === 'Shop the look'
+            ? <><span className="architectural-reveal__type">Shop the</span>{' '}<em className="architectural-reveal__type">look</em></>
+            : <span className="architectural-reveal__type">{sectionHeading}</span>}
         </h2>
 
         <div className="home-rail__controls shoppable-looks__controls">

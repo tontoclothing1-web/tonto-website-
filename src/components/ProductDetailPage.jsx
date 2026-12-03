@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { Bookmark, Check, MessageCircle, Ruler, ShoppingBag, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Share2, ZoomIn, X, Plus, Minus } from 'lucide-react';
 import ProductCard from './ProductCard';
@@ -7,6 +7,8 @@ import './ProductDetailPage.css';
 
 export default function ProductDetailPage({
   product,
+  initialPhotoUrl,
+  productEntry,
   allProducts,
   onBack,
   onNavigateCategory,
@@ -16,7 +18,8 @@ export default function ProductDetailPage({
   isSaved,
   onToggleSave
 }) {
-  const [selectedImgIndex, setSelectedImgIndex] = useState(0);
+  const images = product?.images?.length ? product.images : product?.image ? [product.image] : [];
+  const [selectedImgIndex, setSelectedImgIndex] = useState(() => Math.max(0, images.indexOf(initialPhotoUrl)));
   const [selectedSize, setSelectedSize] = useState(product?.variants?.[0] || '');
   const [quantity, setQuantity] = useState(1);
   const [isZoomModalOpen, setIsZoomModalOpen] = useState(false);
@@ -31,14 +34,14 @@ export default function ProductDetailPage({
   const [touchDelta, setTouchDelta] = useState(0);
 
   const handleTouchStart = (e) => {
-    if (!product.images || product.images.length <= 1) return;
+    if (images.length <= 1) return;
     touchStartX.current = e.touches[0].clientX;
     touchStartY.current = e.touches[0].clientY;
     setTouchDelta(0);
   };
 
   const handleTouchMove = (e) => {
-    if (!product.images || product.images.length <= 1) return;
+    if (images.length <= 1) return;
     const diffX = e.touches[0].clientX - touchStartX.current;
     const diffY = e.touches[0].clientY - touchStartY.current;
     if (Math.abs(diffX) > 10 && Math.abs(diffX) > Math.abs(diffY)) {
@@ -47,26 +50,19 @@ export default function ProductDetailPage({
   };
 
   const handleTouchEnd = () => {
-    if (!product.images || product.images.length <= 1) return;
+    if (images.length <= 1) return;
     const threshold = 35;
     if (touchDelta < -threshold) {
-      setSelectedImgIndex((prev) => (prev + 1) % product.images.length);
+      setSelectedImgIndex((prev) => (prev + 1) % images.length);
     } else if (touchDelta > threshold) {
-      setSelectedImgIndex((prev) => (prev - 1 + product.images.length) % product.images.length);
+      setSelectedImgIndex((prev) => (prev - 1 + images.length) % images.length);
     }
     setTouchDelta(0);
   };
 
-  useEffect(() => {
-    setSelectedImgIndex(0);
-    setSelectedSize(product?.variants?.[0] || '');
-    setQuantity(1);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [product]);
-
   if (!product) return null;
 
-  const currentImage = product.images?.[selectedImgIndex] || product.images?.[0];
+  const currentImage = images[selectedImgIndex] || images[0];
   const isSoldOut = product.inStock === false || product.stock === 0;
   const relatedProducts = allProducts
     .filter((p) => p.id !== product.id && (p.category === product.category || p.isTrending))
@@ -179,6 +175,7 @@ export default function ProductDetailPage({
               onTouchEnd={handleTouchEnd}
             >
               <img
+                data-product-morph-destination={productEntry === 'morph' ? '' : undefined}
                 src={currentImage}
                 alt={product.alt || `${product.title} in ${product.colour || ''}`}
                 width="800"
@@ -187,7 +184,7 @@ export default function ProductDetailPage({
                 fetchPriority="high"
                 decoding="async"
                 onClick={() => setIsZoomModalOpen(true)}
-                className="w-full h-full object-cover object-center transition-all duration-300 cursor-zoom-in group-hover:scale-[1.02]"
+                className="tonto-product-detail__hero w-full h-full object-cover object-center transition-transform duration-300 cursor-zoom-in group-hover:scale-[1.02]"
                 draggable="false"
               />
 
@@ -265,7 +262,7 @@ export default function ProductDetailPage({
           </div>
 
           {/* Right Column: Verified Details & Actions (5 cols on desktop, sticky) */}
-          <div className="tonto-product-detail__info flex flex-col text-left">
+          <div className="tonto-product-detail__info flex flex-col text-left" data-product-entry={productEntry}>
             
             {/* Brand Category Tag */}
             <p className="tonto-product-detail__category">
@@ -273,7 +270,7 @@ export default function ProductDetailPage({
             </p>
 
             {/* Title */}
-            <h1 className="tonto-product-detail__title">
+            <h1 className="tonto-product-detail__title" tabIndex={-1}>
               {product.title}
             </h1>
 

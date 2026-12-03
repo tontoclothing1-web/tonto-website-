@@ -7,7 +7,7 @@ export default function VisitUsPage({ onNavigateHome, onNavigateCollection }) {
   const landmark = "Opposite Prozone Mall";
   const phoneNumber = "+91 82483 21214";
   const phoneRaw = "+918248321214";
-  const googleMapsShareUrl = "https://share.google/6kenpRy2HPjbnZ9Lo";
+  const googleMapsShareUrl = BRAND_INFO.mapsUrl;
   const googleMapsEmbedUrl = "https://maps.google.com/maps?q=Tonto+Clothing+Opposite+Prozone+Mall+Coimbatore&t=&z=16&ie=UTF8&iwloc=&output=embed";
 
   return (

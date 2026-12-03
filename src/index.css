@@ -37,6 +37,13 @@
     --tonto-rule: color-mix(in srgb, var(--tonto-paper) 80%, var(--tonto-forest));
     --tonto-display: 'Arial Black', 'Arial', sans-serif;
     --tonto-gutter: clamp(1.15rem, 4vw, 4.5rem);
+    --tonto-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --tonto-dur-rule: 420ms;
+    --tonto-dur-shutter: 650ms;
+    --tonto-dur-shutter-mobile: 500ms;
+    --tonto-dur-panel: 420ms;
+    --tonto-dur-type: 420ms;
+    --tonto-dur-form: 360ms;
     --font-heading: "Futura PT Book", "Futura PT", "Futura PT Fallback", "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-body: "Futura PT Book", "Futura PT", "Futura PT Fallback", "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-button: "Futura PT Book", "Futura PT", "Futura", "Jost", Arial, sans-serif;

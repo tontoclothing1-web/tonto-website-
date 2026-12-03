@@ -961,17 +961,19 @@ export default function AdminDashboard({
     // 1. Remote waitlist entries table
     for (const w of remoteWaitlist) {
       const em = String(w?.email || '').trim().toLowerCase();
-      if (em && !seen.has(em)) {
-        seen.add(em);
+      const isFooter = w.dropName === 'Footer Drop Alerts';
+      const entryKey = isFooter ? `footer:${em}` : em;
+      if (em && !seen.has(entryKey)) {
+        seen.add(entryKey);
         list.push({
           id: w.id || 'WAIT-' + em,
           name: w.name || em.split('@')[0],
           email: em,
           phone: w.phone || '',
           dropName: w.dropName || 'TONTO Drop 01',
-          size: w.size || 'M',
-          source: 'Storefront Banner (Drop 01)',
-          priority: '1-Hour Priority Early Access',
+          size: isFooter ? '' : w.size || 'M',
+          source: isFooter ? 'Footer Drop Alerts' : 'Storefront Banner (Drop 01)',
+          priority: isFooter ? 'Drop Alerts' : '1-Hour Priority Early Access',
           date: w.createdAt ? w.createdAt.slice(0, 10) : '',
           recordedBy: 'storefront-api'
         });
@@ -982,6 +984,7 @@ export default function AdminDashboard({
     const fromLeads = leads.filter(isSubscriber).map(fromApiSubscriber);
     for (const sub of fromLeads) {
       const em = String(sub?.email || '').trim().toLowerCase();
+      if (sub.source === 'Footer Drop Alerts' && seen.has(`footer:${em}`)) continue;
       if (em && !seen.has(em)) {
         seen.add(em);
         list.push(sub);

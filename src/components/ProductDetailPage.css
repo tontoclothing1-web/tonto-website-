@@ -44,8 +44,15 @@
 
 .tonto-product-detail__photo {
   aspect-ratio: 3 / 4;
-  align-self: stretch;
+  align-self: start;
+  width: 100%;
+  flex: none;
   background: var(--tonto-wash);
+}
+
+.tonto-product-detail__hero {
+  position: absolute;
+  inset: 0;
 }
 
 .tonto-product-detail__info {
@@ -228,6 +235,17 @@
   color: var(--tonto-paper, #ffffff);
 }
 
+@media (min-width: 48rem) {
+  .tonto-product-detail__gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tonto-product-detail__gallery:has(> :nth-child(2)) {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+}
+
 @media (min-width: 64rem) {
   .tonto-product-detail__layout {
     grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
@@ -239,7 +257,7 @@
   }
 
   .tonto-product-detail__photo {
-    max-height: 75svh;
+    width: min(100%, 56.25svh);
   }
 
   .tonto-product-detail__title {

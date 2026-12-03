@@ -309,7 +309,7 @@ export const leads = {
   waitlist: (body) => api.post('/leads/waitlist', body, { auth: false }),
   listWaitlist: (query) => api.get('/leads/waitlist', { query }),
   subscribe: (email) =>
-    api.post('/leads/claim-offer', { email, source: 'Footer Drop Alerts' }, { auth: false }),
+    api.post('/leads/newsletter', { email }, { auth: false }),
   // Admin desk. ?source=&stage=&search=&page=&limit= — the API stores source as a
   // token and answers the display label as `sourceLabel`.
   list: (query) => api.get('/leads', { query }),

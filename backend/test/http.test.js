@@ -64,6 +64,16 @@ describe('HTTP & API Security Headers', () => {
     assert.ok(data.message || data.errors);
   });
 
+  it('validates drop alert signups at their own public endpoint', async () => {
+    const res = await fetch(`${baseUrl}/api/leads/newsletter`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'not-an-email' }),
+    });
+    assert.equal(res.status, 400);
+    assert.equal((await res.json()).success, false);
+  });
+
   it('returns generic sanitized 404 for unknown API endpoints without stack traces', async () => {
     const res = await fetch(`${baseUrl}/api/non-existent-secret-path`);
     assert.equal(res.status, 404);

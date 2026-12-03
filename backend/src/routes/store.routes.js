@@ -14,7 +14,7 @@ const FALLBACK_STORE_INFO = {
   location: 'Opposite to Prozone Mall, Sathy Road, Coimbatore, Tamil Nadu - 641035, India',
   landmark: 'Opposite Prozone Mall',
   hours: 'Mon–Sun, 10:30 AM – 9:00 PM IST (walk-ins welcome)',
-  mapsUrl: 'https://share.google/6kenpRy2HPjbnZ9Lo',
+  mapsUrl: 'https://www.google.com/maps/place/Tonto+Clothing/data=!4m2!3m1!1s0x3ba85f33b510254d:0x8f2d24735fa0dbad',
   mapsEmbedUrl:
     'https://maps.google.com/maps?q=Tonto+Clothing+Opposite+Prozone+Mall+Coimbatore&t=&z=16&ie=UTF8&iwloc=&output=embed',
   phone: '+91 82483 21214',
@@ -24,7 +24,7 @@ const FALLBACK_STORE_INFO = {
     'https://wa.me/918248321214?text=Hi%20TONTO,%20I%20would%20like%20to%20enquire%20about%20your%20pieces.',
   instagram: '@tonto_clothing_',
   instagramHandle: 'tonto_clothing_',
-  instagramUrl: 'https://instagram.com/tonto_clothing_',
+  instagramUrl: 'https://www.instagram.com/tonto_clothing_/',
   announcementText: '✦ EXCLUSIVE PRIVILEGE: 15% OFF FIRST ORDER • CLAIM CODE | SIGN IN',
   freeShippingThreshold: '₹2,500',
 };

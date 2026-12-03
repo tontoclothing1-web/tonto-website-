@@ -23,6 +23,7 @@ function ProductCard({
   const touchStartY = useRef(0);
   const dragStartX = useRef(0);
   const hasMovedRef = useRef(false);
+  const activePhotoRef = useRef(null);
 
   const hasAltImage = images.length > 1;
   const isSoldOut = product.inStock === false || product.stock === 0;
@@ -128,6 +129,14 @@ function ProductCard({
     }
   };
 
+  const openProduct = () => {
+    if (onOpenProduct) {
+      onOpenProduct(product, { photo: activePhotoRef.current, url: images[currentIndex] });
+    } else {
+      onQuickView?.(product);
+    }
+  };
+
   const handleCardClick = (e) => {
     if (hasMovedRef.current) return;
     if (
@@ -138,11 +147,12 @@ function ProductCard({
     ) {
       return;
     }
-    (onOpenProduct || onQuickView)?.(product);
+    openProduct();
   };
 
   return (
     <div
+      data-product-card={product.id}
       className="tonto-product-card group relative flex flex-col cursor-pointer select-none text-left"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
@@ -181,6 +191,7 @@ function ProductCard({
               <div key={i} className="min-w-full h-full relative shrink-0">
                 {shouldLoad ? (
                   <img
+                    ref={i === currentIndex ? activePhotoRef : null}
                     src={img}
                     alt={`${product.alt || product.title} - view ${i + 1}`}
                     className="w-full h-full object-cover object-center pointer-events-none select-none"
@@ -344,7 +355,7 @@ function ProductCard({
         <h3 className="tonto-product-card__title">
           <button type="button" onClick={(event) => {
             event.stopPropagation();
-            (onOpenProduct || onQuickView)?.(product);
+            openProduct();
           }}>
             {product.title}
           </button>

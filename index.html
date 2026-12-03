@@ -94,9 +94,176 @@
     <link rel="preload" href="/fonts/futura-pt-book.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" as="image" href="/assets/hero-banner-mobile.jpg" media="(max-width: 640px)" fetchpriority="high">
     <link rel="preload" as="image" href="/assets/hero-banner-clean.jpg" media="(min-width: 641px)" fetchpriority="high">
+
+    <script>
+      if (typeof Element.prototype.animate === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.setAttribute('data-tonto-intro-pending', '');
+      }
+    </script>
+    <style>
+      .tonto-startup {
+        position: fixed;
+        z-index: 120;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #142b21;
+        color: #fff;
+        text-align: center;
+      }
+
+      .tonto-startup__lockup {
+        width: clamp(10.5rem, 24vw, 18.5rem);
+      }
+
+      .tonto-startup__lockup svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      [data-tonto-intro-pending] #tonto-startup-wordmark {
+        clip-path: inset(0 100% 0 0);
+      }
+
+      .tonto-startup__status {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .tonto-route-loading svg g[fill]:not([stroke]) {
+        fill: currentColor;
+      }
+
+      .tonto-route-loading svg g[stroke] {
+        stroke: currentColor;
+      }
+
+      .tonto-startup__message {
+        margin: 1rem 0 0;
+        font: 0.875rem/1.45 system-ui, sans-serif;
+      }
+
+      .tonto-startup__retry {
+        margin-top: 0.75rem;
+        padding: 0.6rem 0.85rem;
+        border: 1px solid currentColor;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .tonto-startup[data-failed] .tonto-startup__status,
+      #root:not(:empty) + .tonto-startup:not([data-intro-phase]) {
+        display: none;
+      }
+    </style>
   </head>
   <body class="bg-white text-[#111827] antialiased selection:bg-[#02441F] selection:text-white">
     <div id="root"></div>
+    <div id="tonto-startup" class="tonto-startup">
+      <div class="tonto-startup__lockup">
+        <div id="tonto-startup-wordmark" aria-hidden="true">
+          <svg viewBox="230 663 604 125" width="604" height="125" focusable="false">
+            <g fill="currentColor">
+              <path d="M232 663H328V705H297V785H263V705H232Z" />
+              <path d="M484 785V663H514L558 727V663H590V785H560L516 721V785Z" />
+              <path d="M598 663H694V705H663V785H629V705H598Z" />
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="33">
+              <ellipse cx="403" cy="725.5" rx="44.5" ry="46" />
+              <ellipse cx="769" cy="725.5" rx="44.5" ry="46" />
+            </g>
+          </svg>
+        </div>
+        <span class="tonto-startup__status" role="status">Loading TONTO</span>
+        <div id="tonto-startup-failure" class="tonto-startup__message" hidden>
+          <p role="alert">TONTO couldn't load.</p>
+          <button class="tonto-startup__retry" type="button">Reload page</button>
+        </div>
+        <noscript>
+          <style>
+            .tonto-startup__status { display: none; }
+          </style>
+          <p class="tonto-startup__message">Enable JavaScript to shop TONTO.</p>
+        </noscript>
+      </div>
+    </div>
+    <script>
+      {
+        const root = document.getElementById('root');
+        const startup = document.getElementById('tonto-startup');
+        const wordmark = document.getElementById('tonto-startup-wordmark');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let skipIntro;
+
+        window.addEventListener('error', ({ target }) => {
+          if (!(target instanceof HTMLScriptElement) || target.type !== 'module' || root.firstElementChild) return;
+
+          skipIntro?.();
+          startup.setAttribute('data-failed', '');
+          const failure = document.getElementById('tonto-startup-failure');
+          failure.hidden = false;
+          failure.querySelector('button').onclick = () => window.location.reload();
+        }, true);
+
+        if (!reducedMotion.matches && typeof wordmark.animate === 'function') {
+          const ease = 'cubic-bezier(0.16, 1, 0.3, 1)';
+          const wipeDuration = 260;
+          const reveal = wordmark.animate([
+            { clipPath: 'inset(0 100% 0 0)', transform: 'translateX(-6px)', offset: 0, easing: ease },
+            { clipPath: 'inset(0)', transform: 'translateX(0)', offset: 0.52 },
+            { clipPath: 'inset(0)', transform: 'translateX(0)', offset: 1 },
+          ], { duration: 1000, fill: 'both' });
+          let wipe;
+          let release;
+
+          function finishIntro() {
+            commits.disconnect();
+            reducedMotion.removeEventListener('change', finishIntro);
+            startup.removeAttribute('data-intro-phase');
+            root.removeAttribute('inert');
+            reveal.cancel();
+            wipe?.cancel();
+            release?.cancel();
+            skipIntro = undefined;
+          }
+
+          function closeWhenReady() {
+            if (!root.firstElementChild || reveal.playState !== 'finished' || wipe) return;
+
+            commits.disconnect();
+            startup.dataset.introPhase = 'closing';
+            wipe = wordmark.animate([
+              { clipPath: 'inset(0)', transform: 'translateX(0)' },
+              { clipPath: 'inset(0 0 0 100%)', transform: 'translateX(6px)' },
+            ], { duration: wipeDuration, easing: ease, fill: 'both' });
+            release = startup.animate([{ opacity: 1 }, { opacity: 0 }], {
+              delay: wipeDuration,
+              duration: 160,
+              easing: ease,
+              fill: 'both',
+            });
+            release.onfinish = finishIntro;
+          }
+
+          const commits = new MutationObserver(closeWhenReady);
+          commits.observe(root, { childList: true });
+          root.setAttribute('inert', '');
+          startup.dataset.introPhase = 'opening';
+          reducedMotion.addEventListener('change', finishIntro);
+          reveal.onfinish = closeWhenReady;
+          skipIntro = finishIntro;
+        }
+
+        document.documentElement.removeAttribute('data-tonto-intro-pending');
+      }
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

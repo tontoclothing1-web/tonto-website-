@@ -1,11 +1,14 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import { flushSync } from 'react-dom';
+import { productEntryMode, startProductMorph } from './lib/productMorph';
+import './components/ProductMorph.css';
 import Header from './components/Header';
+import Logo from './components/Logo';
 import HeroStory from './components/HeroStory';
 import './components/EditorialPages.css';
 import TrendingStyles from './components/TrendingStyles';
-import GraphicBanner from './components/GraphicBanner';
+import CampaignSpread from './components/CampaignSpread';
 import CategoryCarousel from './components/CategoryCarousel';
-import LookbookBanner from './components/LookbookBanner';
 import TontoMadeProducts from './components/TontoMadeProducts';
 import DropWaitlistBanner from './components/DropWaitlistBanner';
 import ShoppableLooks from './components/ShoppableLooks';
@@ -22,14 +25,14 @@ import CheckoutPage from './components/CheckoutPage';
 import SavedItemsPage from './components/SavedItemsPage';
 import SEO from './components/SEO';
 
-// Secondary routes code-split with React.lazy + Suspense for lean mobile initial chunk
-const AccountPage = React.lazy(() => import('./components/AccountPage'));
-const VisitUsPage = React.lazy(() => import('./components/VisitUsPage'));
-const AboutUsPage = React.lazy(() => import('./components/AboutUsPage'));
-const PolicyPage = React.lazy(() => import('./components/PolicyPage'));
-const NotFoundPage = React.lazy(() => import('./components/NotFoundPage'));
-const CompleteLookPage = React.lazy(() => import('./components/CompleteLookPage'));
-const AdminDashboard = React.lazy(() => import('./components/AdminDashboard'));
+// Secondary routes load inside the storefront shell.
+const AccountPage = lazyPage(() => import('./components/AccountPage'));
+const VisitUsPage = lazyPage(() => import('./components/VisitUsPage'));
+const AboutUsPage = lazyPage(() => import('./components/AboutUsPage'));
+const PolicyPage = lazyPage(() => import('./components/PolicyPage'));
+const NotFoundPage = lazyPage(() => import('./components/NotFoundPage'));
+const CompleteLookPage = lazyPage(() => import('./components/CompleteLookPage'));
+const AdminDashboard = lazyPage(() => import('./components/AdminDashboard'));
 
 // Core interaction drawers
 import QuickViewModal from './components/QuickViewModal';
@@ -44,17 +47,31 @@ const VisitUsModal = React.lazy(() => import('./components/VisitUsModal'));
 const AccountModal = React.lazy(() => import('./components/AccountModal'));
 const RegionModal = React.lazy(() => import('./components/RegionModal'));
 
-function ViewFallback() {
-  return (
-    <div className="w-full min-h-[50vh] flex items-center justify-center py-20 text-[#003F25]">
-      <div className="w-7 h-7 border-2 border-[#003F25] border-t-transparent rounded-full animate-spin" />
-    </div>
-  );
-}
 import { PRODUCTS, BRAND_INFO, SHOPPABLE_LOOKS } from './data/products';
 import { DEFAULT_CMS_CONTENT, mergeCmsWithDefaults } from './data/defaultCms';
 import { store, wishlist, cart as cartApi } from './lib/api';
 import { MessageSquare, X, ArrowUpRight, PhoneCall, Calendar, MapPin } from 'lucide-react';
+
+function ViewFallback() {
+  return (
+    <div className="tonto-route-loading grid min-h-[50vh] place-content-center px-6 py-14 text-[var(--tonto-forest)]" role="status">
+      <span className="sr-only">Loading TONTO</span>
+      <Logo variant="wordmark" aria-hidden="true" />
+    </div>
+  );
+}
+
+function lazyPage(load) {
+  const Page = React.lazy(load);
+
+  return function LazyPage(props) {
+    return (
+      <React.Suspense fallback={<ViewFallback />}>
+        <Page {...props} />
+      </React.Suspense>
+    );
+  };
+}
 
 function mergeCms(base, remote) {
   return mergeCmsWithDefaults({ ...base, ...remote });
@@ -74,6 +91,19 @@ export default function App() {
   // 'home' | 'collection' | 'product' | 'cart' | 'checkout' | 'account' | 'saved' | 'lookbook' | 'look-detail' | 'visit' | 'policy' | 'admin' | '404'
   const [collectionCategory, setCollectionCategory] = useState('All');
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [productEntry, setProductEntry] = useState(null);
+  const [gridReturn, setGridReturn] = useState(null);
+  const productMorphRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (!gridReturn || activeView === 'product') return;
+    const frame = requestAnimationFrame(() => {
+      window.scrollTo({ top: gridReturn.top, behavior: 'instant' });
+      const scope = (gridReturn.section && document.getElementById(gridReturn.section)) || document;
+      scope.querySelector(`[data-product-card="${CSS.escape(gridReturn.productId)}"] h3 button`)?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [activeView, gridReturn]);
   const [selectedLook, setSelectedLook] = useState(null);
   const [policyTab, setPolicyTab] = useState('shipping');
 
@@ -382,7 +412,13 @@ export default function App() {
 
   // URL Routing Listener (Pathname + Hash)
   useEffect(() => {
-    const handleRouting = () => {
+    const handleRouting = (event) => {
+      const origin = event && window.history.state?.tontoProductOrigin;
+      if (event) {
+        productMorphRef.current?.skipTransition();
+        setProductEntry(null);
+        setGridReturn(origin || null);
+      }
       const rawPathname = (window.location.pathname || '').replace(/\/+$/, '') || '/';
       const hash = window.location.hash || '';
 
@@ -461,14 +497,14 @@ export default function App() {
         setActiveView('about');
       } else if (path === '#/visit') {
         setActiveView('visit');
-      } else if (path.startsWith('#/policy')) {
+      } else if (path === '#/policy' || path.startsWith('#/policy/')) {
         setActiveView('policy');
         const parts = path.split('/');
         setPolicyTab(parts[2] || 'shipping');
       } else {
         setActiveView('404');
       }
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      if (!origin) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     };
 
     handleRouting();
@@ -502,6 +538,9 @@ export default function App() {
 
   // View Navigation Helper — synchronous immediate state update + instant scroll reset
   const handleNavigate = (view, param = '') => {
+    productMorphRef.current?.skipTransition();
+    setGridReturn(null);
+    setProductEntry(null);
     // If currently on /admin URL path and navigating back to storefront, clean up pathname
     if (view !== 'admin' && typeof window !== 'undefined' && (window.location.pathname === '/admin' || window.location.pathname.endsWith('/admin'))) {
       window.history.pushState(null, '', '/');
@@ -586,9 +625,46 @@ export default function App() {
     }
   };
 
-  const handleOpenProduct = (product) => {
-    setSelectedProduct(product);
-    handleNavigate('product', product.id);
+  const handleOpenProduct = (product, source) => {
+    if (!source) {
+      setSelectedProduct(product);
+      handleNavigate('product', product.id);
+      return;
+    }
+    if (productMorphRef.current) return;
+    const currentUrl = window.location.href;
+    const origin = {
+      top: window.scrollY,
+      productId: String(product.id),
+      section: source.photo?.closest('section[id]')?.id,
+    };
+    const gallery = product.images?.length ? product.images : [product.image];
+    const photoUrl = gallery.includes(source.url) ? source.url : undefined;
+    const mode = productEntryMode(source.photo, photoUrl);
+    const commit = () => {
+      if (window.location.href !== currentUrl) return;
+      window.history.replaceState({ ...window.history.state, tontoProductOrigin: origin }, '');
+      window.history.pushState({ tontoReturnToGrid: true }, '', `#/product/${encodeURIComponent(product.id)}`);
+      flushSync(() => {
+        setGridReturn(null);
+        setProductEntry({ photoUrl, mode });
+        setSelectedProduct(product);
+        setActiveView('product');
+      });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      document.querySelector('.tonto-product-detail__title')?.focus({ preventScroll: true });
+    };
+
+    if (mode !== 'morph') {
+      commit();
+      return;
+    }
+    const transition = startProductMorph(source.photo, commit);
+    productMorphRef.current = transition;
+    const clear = () => {
+      if (productMorphRef.current === transition) productMorphRef.current = null;
+    };
+    transition?.finished.then(clear, clear);
   };
 
   // Toggle Save Item — optimistic on this device, written through to the store
@@ -685,6 +761,9 @@ export default function App() {
   };
 
   const totalBagCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+  const whatsappDigits = String(storeSettings?.whatsappPhone || BRAND_INFO.phoneRaw).replace(/\D/g, '');
+  const whatsappNumber = whatsappDigits.length === 10 ? `91${whatsappDigits}` : whatsappDigits || BRAND_INFO.phoneRaw.slice(1);
+  const whatsappEnquiryUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hi TONTO, I would like to enquire about your pieces.')}`;
 
   return (
     <div className="tonto-storefront min-h-screen flex flex-col font-sans selection:bg-[var(--tonto-forest)] selection:text-white relative">
@@ -721,7 +800,7 @@ export default function App() {
       )}
 
       {/* Main Content Area */}
-      <main key={activeView} className={`flex-1 ${activeView === 'admin' ? '' : 'animate-fade-in'}`}>
+      <main key={activeView} className={`flex-1 ${activeView === 'admin' || productEntry ? '' : 'animate-fade-in'}`}>
         {/* 1. HOMEPAGE VIEW */}
         {activeView === 'home' && (
           <>
@@ -758,13 +837,9 @@ export default function App() {
               onSelectCategory={(cat) => handleNavigate('collection', cat)}
             />
 
-            <GraphicBanner
+            <CampaignSpread
               graphicMedia={cmsContent?.graphicBanner}
               onShopGraphic={() => handleNavigate('collection', 'Tees')}
-            />
-
-            {/* Section 6: Full-width lookbook banner (TONTO MADE) */}
-            <LookbookBanner
               lookbookMedia={cmsContent?.lookbookBanner}
               onExploreLookbook={() => handleNavigate('lookbook')}
             />
@@ -844,9 +919,12 @@ export default function App() {
         {/* 3. PRODUCT DETAIL PAGE VIEW */}
         {activeView === 'product' && (
           <ProductDetailPage
+            key={selectedProduct?.id || products[0]?.id}
             product={selectedProduct || products[0]}
+            initialPhotoUrl={productEntry?.photoUrl}
+            productEntry={productEntry?.mode}
             allProducts={products}
-            onBack={() => handleNavigate('collection')}
+            onBack={() => window.history.state?.tontoReturnToGrid ? window.history.back() : handleNavigate('collection')}
             onNavigateCategory={(cat) => handleNavigate('collection', cat)}
             onQuickView={(p) => setQuickViewProduct(p)}
             onOpenEnquiry={handleOpenEnquiry}
@@ -970,6 +1048,7 @@ export default function App() {
         {activeView === 'policy' && (
           <PolicyPage
             initialTab={policyTab}
+            onNavigateTab={(tab) => handleNavigate('policy', tab)}
             onNavigateHome={() => handleNavigate('home')}
             onNavigateCollection={() => handleNavigate('collection', 'All')}
           />
@@ -986,37 +1065,22 @@ export default function App() {
 
         {/* 12. FULL TONTO ADMIN DASHBOARD */}
         {activeView === 'admin' && (
-          <React.Suspense fallback={<ViewFallback />}>
-            <AdminDashboard
-              products={products}
-              onUpdateProducts={setProducts}
-              storeSettings={storeSettings}
-              onUpdateStoreSettings={setStoreSettings}
-              cmsContent={cmsContent}
-              onUpdateCmsContent={setCmsContent}
-              onNavigateStore={() => handleNavigate('home')}
-              onNavigateStoreProduct={(prod) => {
-                handleOpenProduct(prod);
-              }}
-            />
-          </React.Suspense>
+          <AdminDashboard
+            products={products}
+            onUpdateProducts={setProducts}
+            storeSettings={storeSettings}
+            onUpdateStoreSettings={setStoreSettings}
+            cmsContent={cmsContent}
+            onUpdateCmsContent={setCmsContent}
+            onNavigateStore={() => handleNavigate('home')}
+            onNavigateStoreProduct={(prod) => handleOpenProduct(prod)}
+          />
         )}
       </main>
 
       {/* Footer - only on storefront views */}
       {activeView !== 'admin' && (
-        <Footer
-          onNavigate={handleNavigate}
-          onOpenVisit={() => setIsVisitOpen(true)}
-          onOpenOffer={() => {
-            setIsOfferModalOpen(true);
-          }}
-          onOpenAccount={() => {
-            setIsAccountOpen(true);
-          }}
-          storeSettings={storeSettings}
-          onNavigateAdmin={() => handleNavigate('admin')}
-        />
+        <Footer />
       )}
 
       {/* Concierge Popover Menu - storefront only */}
@@ -1057,31 +1121,27 @@ export default function App() {
               <MapPin size={14} className="text-[#003F25]" />
             </button>
 
-            <button
-              onClick={() => {
-                setIsConciergeOpen(false);
-                const cleanWa = (storeSettings?.whatsappPhone || BRAND_INFO?.whatsapp || '8248321214').replace(/[^0-9]/g, '');
-                const waUrl = cleanWa
-                  ? `https://api.whatsapp.com/send?phone=${cleanWa}&text=Hi%20TONTO,%20I%20would%20like%20to%20enquire%20about%20your%20pieces.`
-                  : 'https://api.whatsapp.com/send?text=Hi%20TONTO,%20I%20would%20like%20to%20enquire%20about%20your%20pieces.';
-                window.open(waUrl, '_blank');
-              }}
+            <a
+              href={whatsappEnquiryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsConciergeOpen(false)}
               className="w-full text-left p-2 hover:bg-[#F9FAF9] rounded-xs font-medium text-gray-700 flex items-center justify-between transition-colors cursor-pointer"
             >
               <span>Direct WhatsApp Enquiry</span>
               <PhoneCall size={14} className="text-[#128C7E]" />
-            </button>
+            </a>
 
-            <button
-              onClick={() => {
-                setIsConciergeOpen(false);
-                window.open(BRAND_INFO?.instagramUrl || 'https://instagram.com/tonto_clothing_', '_blank');
-              }}
+            <a
+              href={BRAND_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsConciergeOpen(false)}
               className="w-full text-left p-2 hover:bg-[#F9FAF9] rounded-xs font-medium text-gray-700 flex items-center justify-between transition-colors cursor-pointer"
             >
-              <span>Instagram @{BRAND_INFO?.instagram || 'tonto_clothing_'}</span>
+              <span>Instagram @{BRAND_INFO.instagram}</span>
               <ArrowUpRight size={14} />
-            </button>
+            </a>
           </div>
         </div>
       )}

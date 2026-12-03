@@ -1,14 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ArrowLeft, Truck, RefreshCw, Shield, Ruler, HelpCircle } from 'lucide-react';
 import { BRAND_INFO } from '../data/products';
 
 export default function PolicyPage({
   initialTab = 'shipping',
+  onNavigateTab,
   onNavigateHome,
   onNavigateCollection
 }) {
-  const [activeTab, setActiveTab] = useState(initialTab); // 'shipping' | 'returns' | 'privacy' | 'terms' | 'size-guide'
-
   const tabs = [
     { id: 'shipping', label: 'Shipping & Delivery', icon: Truck },
     { id: 'returns', label: 'Archive Returns & Exchanges', icon: RefreshCw },
@@ -16,6 +15,7 @@ export default function PolicyPage({
     { id: 'privacy', label: 'Privacy Policy', icon: Shield },
     { id: 'terms', label: 'Terms of Service', icon: HelpCircle }
   ];
+  const activeTab = tabs.some(({ id }) => id === initialTab) ? initialTab : 'shipping';
 
   return (
     <div className="editorial-page w-full pb-24">
@@ -66,7 +66,7 @@ export default function PolicyPage({
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => onNavigateTab(tab.id)}
                 aria-pressed={isSel}
                 className="transition-colors flex items-center gap-2 cursor-pointer hover:border-[#142b21]"
               >

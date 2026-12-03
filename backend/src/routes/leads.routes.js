@@ -2,6 +2,7 @@
  * Lead routes — mount at /api/leads.
  *  POST /claim-offer — { name?, phone?, email } → welcome promo, issued once per email.
  *  POST /waitlist    — { dropName?, name?, phone?, email?, size? } → WaitlistEntry + Lead mirror.
+ *  POST /newsletter  — { email } → drop alerts subscription.
  *  GET    /          — admin list ?source=&stage=&search=&page=&limit= (requireAdmin).
  *  POST   /          — admin files a lead (walk-in, phone, spreadsheet import).
  *  PATCH  /:id       — admin CRM edit (stage, interest, value, notes, contact).
@@ -20,6 +21,7 @@ import { LEAD_STAGES } from '../models/Lead.js';
 import {
   claimOffer,
   joinWaitlist,
+  subscribeToDropAlerts,
   getWaitlist,
   listLeads,
   addLead,
@@ -68,6 +70,15 @@ router.post(
   ],
   validate,
   joinWaitlist
+);
+
+router.post(
+  '/newsletter',
+  publicWriteLimiter,
+  [body('email').isString().bail().trim().isLength({ max: 160 }).bail().isEmail()
+    .withMessage('Valid email is required.').customSanitizer((email) => email.toLowerCase())],
+  validate,
+  subscribeToDropAlerts
 );
 
 router.get('/waitlist', requireAdmin, getWaitlist);

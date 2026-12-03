@@ -200,8 +200,8 @@ export const submitOfferClaim = ({ name, email, phone, source }) =>
 export const submitWaitlist = ({ dropName, name, email, phone, size }) =>
   call('/leads/waitlist', { body: { dropName, name, email, phone, size } });
 
-export const submitNewsletter = ({ email, name = '', source = 'Footer Drop Alerts' }) =>
-  call('/leads/claim-offer', { body: { email, name, source } });
+export const submitNewsletter = ({ email }) =>
+  call('/leads/newsletter', { body: { email } });
 
 export const validatePromoCode = (code) => call('/promos/validate', { body: { code } });
 

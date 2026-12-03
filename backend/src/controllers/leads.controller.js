@@ -199,6 +199,23 @@ export const getWaitlist = asyncHandler(async (req, res) => {
   res.json({ success: true, data: entries });
 });
 
+export const subscribeToDropAlerts = asyncHandler(async (req, res) => {
+  const email = req.body.email;
+  const dropName = 'Footer Drop Alerts';
+  const signup = { dropName, email };
+
+  if (await findWaitlistEntry(signup)) return res.json({ success: true });
+
+  try {
+    await createWaitlistEntry({ ...signup, name: email.split('@')[0], size: '' });
+  } catch (error) {
+    if (error.code !== '23505' || !(await findWaitlistEntry(signup))) throw error;
+    return res.json({ success: true });
+  }
+
+  res.status(201).json({ success: true });
+});
+
 export const listLeads = asyncHandler(async (req, res) => {
   requireSupabase();
   const { source, stage, search, page = 1, limit = 20 } = req.query;

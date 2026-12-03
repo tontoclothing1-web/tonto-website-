@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { Check } from 'lucide-react';
 import { submitWaitlist, mirror } from '../lib/capture';
+import { useArchitecturalReveal } from '../hooks/useArchitecturalReveal';
 
 const DEFAULT_DROP_NAME = 'TONTO Drop 01';
 
 export default function DropWaitlistBanner({ onOpenOffer, waitlistMedia }) {
+  const revealRef = useArchitecturalReveal('drop-waitlist');
   const [waitlistEmail, setWaitlistEmail] = useState('');
   const [isJoined, setIsJoined] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -83,7 +85,7 @@ export default function DropWaitlistBanner({ onOpenOffer, waitlistMedia }) {
   };
 
   return (
-    <section className="home-waitlist" aria-labelledby="drop-title">
+    <section ref={revealRef} className="home-waitlist architectural-reveal__rule" aria-labelledby="drop-title">
       <div className="home-shell home-waitlist__layout">
         <figure className="home-waitlist__photo">
           <img
@@ -98,7 +100,11 @@ export default function DropWaitlistBanner({ onOpenOffer, waitlistMedia }) {
         </figure>
         <div className="home-waitlist__body">
           <p className="store-kicker">{kicker}</p>
-          <h2 id="drop-title">{headline === 'Drop 01.' ? <>Drop <em>01.</em></> : headline}</h2>
+          <h2 id="drop-title" className="architectural-reveal__title">
+            {headline === 'Drop 01.'
+              ? <><span className="architectural-reveal__type">Drop</span>{' '}<em className="architectural-reveal__type">01.</em></>
+              : <span className="architectural-reveal__type">{headline}</span>}
+          </h2>
           <p className="home-waitlist__description">{description}</p>
           {isJoined ? (
             <p role="status" className="flex items-center gap-2 text-base font-bold">
